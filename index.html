@@ -87,7 +87,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans Myanmar','Pyi
 .nav{background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
 .nav::-webkit-scrollbar{display:none;}
 .nav-inner{max-width:1320px;margin:0 auto;display:flex;padding:0 1.5rem;}
-.nb{background:none;border:none;color:var(--muted2);padding:.8rem 1.2rem;cursor:pointer;font-size:.75rem;font-family:'Noto Sans Myanmar',sans-serif;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.nb{background:none;border:none;color:var(--muted2);padding:.8rem 1.2rem;cursor:pointer;font-size:.75rem;font-family:'Noto Sans Myanmar',sans-serif;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem;}
 .nb:hover{color:var(--text);}
 .nb.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
 
@@ -337,7 +337,8 @@ body.light .logo{
 .search-bar{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:.38rem .75rem .38rem 2rem;color:var(--text);font-size:.8rem;font-family:inherit;outline:none;width:100%;transition:border .2s;}
 .search-bar:focus{border-color:rgba(0,212,170,.5);}
 .search-wrap{position:relative;}
-.search-wrap::before{content:'🔍';position:absolute;left:.55rem;top:50%;transform:translateY(-50%);font-size:.72rem;pointer-events:none;}
+.search-wrap::before{content:'';display:none;}
+.search-icon-el{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--muted2);pointer-events:none;display:flex;align-items:center;}
 body.light .search-bar{background:rgba(0,0,0,.04);}
 body.light .hero h1 .hero-title-en{
   color:#1a202c;
@@ -754,6 +755,49 @@ header{animation:navSlideDown .5s ease both;}
   .cg{grid-template-columns:repeat(3,1fr);}
 }
 
+
+/* ── PHOSPHOR ICONS — GLOBAL UNIFIED SIZING ── */
+/* Base: all icons inherit parent size, vertically centered */
+i.ph {
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  line-height:1;
+  flex-shrink:0;
+}
+/* Nav bar icons */
+.nb-emoji ph-icon, .nb-emoji i.ph { font-size:1rem; }
+.nb-emoji { display:inline-flex; align-items:center; line-height:1; }
+/* Card headers */
+.card-h ph-icon, .card-h i.ph { font-size:1.15rem; flex-shrink:0; }
+/* Quick-access cards on home */
+.qc-icon ph-icon, .qc-icon i.ph { font-size:2rem; display:block; }
+/* Candle-type tip row */
+.ct-tip ph-icon, .ct-tip i.ph { font-size:.9rem; vertical-align:middle; }
+/* Sub-tab buttons (.it) */
+.it i.ph { font-size:.88rem; vertical-align:middle; }
+/* Filter pill buttons (.pf) */
+.pf i.ph { font-size:.82rem; vertical-align:middle; }
+/* Badge chips (.bd) */
+.bd i.ph { font-size:.72rem; vertical-align:middle; }
+/* Page section headings h2 */
+.pg-hdr h2 i.ph, h2 > i.ph { font-size:1.6rem; vertical-align:middle; }
+/* Search icon */
+.search-icon-el i.ph { font-size:.9rem; color:var(--muted2); }
+/* Theme-toggle moon/sun */
+.ts-icon i.ph { font-size:1rem; }
+/* Favourite star button */
+.theme-btn i.ph { font-size:1rem; }
+/* Info boxes (.ib), inline body text */
+.ib i.ph { font-size:.92rem; vertical-align:middle; }
+/* Academy basic-card icons */
+#academy-wrap .basic-icon i.ph { font-size:1.5rem; display:block; }
+#academy-wrap .psych-icon i.ph { font-size:1.5rem; display:block; }
+/* Checklist items */
+.cl-box-el i.ph { font-size:.72rem; }
+/* Quiz feedback */
+.q-fb i.ph { font-size:.9rem; vertical-align:middle; }
+.ph { display:inline-flex; align-items:center; }
 </style>
 <style id="candle-anim-css">
 @keyframes caFadeIn    {from{opacity:0} to{opacity:1}}
@@ -1021,6 +1065,23 @@ body.light .g-term{color:#008f70;}
 body.light .g-def{color:#4a5568;}
 body.light .g-ex{color:#718096;}
 </style>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>
+// Phosphor Icons fallback — if unpkg fails, try jsDelivr
+window.addEventListener('load',function(){
+  var testEl=document.createElement('i');
+  testEl.className='ph ph-house';
+  testEl.style.cssText='position:absolute;visibility:hidden';
+  document.body.appendChild(testEl);
+  var w=testEl.offsetWidth;
+  document.body.removeChild(testEl);
+  if(w===0){
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.js';
+    document.head.appendChild(s);
+  }
+});
+</script>
 </head>
 <body>
 <div id="loader">
@@ -1046,16 +1107,17 @@ body.light .g-ex{color:#718096;}
 </div>
 <div style="display:flex;align-items:center;gap:.75rem;flex:1;justify-content:flex-end">
 <div class="search-wrap search-bar-wrap">
+<span class="search-icon-el"><i class="ph ph-magnifying-glass"></i></span>
 <input autocomplete="off" class="search-bar" id="searchInput" onfocus="openSearch()" oninput="doSearch(this.value)" placeholder="Pattern ရှာမည်... (Hammer, RSI, Flag...)" type="text"/>
 </div>
 <button class="theme-switch" onclick="toggleTheme()" type="button" title="Light/Dark Mode" aria-label="Toggle Dark/Light Mode">
 <span class="ts-track">
 <span class="ts-label-day">DAY</span>
 <span class="ts-label-night">NIGHT</span>
-<span class="ts-thumb" id="tsThumb"><span class="ts-icon" id="tsIcon">🌙</span></span>
+<span class="ts-thumb" id="tsThumb"><span class="ts-icon" id="tsIcon"><i class="ph ph-moon"></i></span></span>
 </span>
 </button>
-<button class="theme-btn" id="favNavBtn" onclick="go('bookmarks')" style="position:relative" title="သိမ်းထားသော Pattern များ">⭐ <span id="favCount" style="font-size:.68rem;background:var(--gold);color:#000;border-radius:99px;padding:.05rem .35rem;display:none">0</span></button>
+<button class="theme-btn" id="favNavBtn" onclick="go('bookmarks')" style="position:relative" title="သိမ်းထားသော Pattern များ"><i class="ph ph-star"></i> <span id="favCount" style="font-size:.68rem;background:var(--gold);color:#000;border-radius:99px;padding:.05rem .35rem;display:none">0</span></button>
 </div>
 </div>
 </header>
@@ -1063,16 +1125,16 @@ body.light .g-ex{color:#718096;}
 <div id="searchResults"></div>
 <nav class="nav">
 <div class="nav-inner">
-<button class="nb on" data-t="home" onclick="go('home')"><span class="nb-emoji">🏠 </span>မူလ</button>
-<button class="nb" data-t="candle" onclick="go('candle')"><span class="nb-emoji">🕯️ </span>Candlestick</button>
-<button class="nb" data-t="patterns" onclick="go('patterns')"><span class="nb-emoji">📊 </span>Chart Patterns</button>
-<button class="nb" data-t="indicators" onclick="go('indicators')"><span class="nb-emoji">📈 </span>Indicators</button>
-<button class="nb" data-t="setups" onclick="go('setups')"><span class="nb-emoji">🎯 </span>Trade Setups</button>
-<button class="nb" data-t="risk" onclick="go('risk')"><span class="nb-emoji">🛡️ </span>Risk Mgmt</button>
-<button class="nb" data-t="journal" onclick="go('journal')"><span class="nb-emoji">📓 </span>Journal</button>
-<button class="nb" data-t="bookmarks" onclick="go('bookmarks')"><span class="nb-emoji">⭐ </span>Saved</button>
-<button class="nb" data-t="glossary" onclick="go('glossary')"><span class="nb-emoji">📖 </span>Glossary</button>
-<button class="nb" data-t="academy" onclick="go('academy')"><span class="nb-emoji">🎓 </span>Academy</button>
+<button class="nb on" data-t="home" onclick="go('home')"><span class="nb-emoji"><i class="ph ph-house"></i> </span>မူလ</button>
+<button class="nb" data-t="candle" onclick="go('candle')"><span class="nb-emoji"><i class="ph ph-flame"></i> </span>Candlestick</button>
+<button class="nb" data-t="patterns" onclick="go('patterns')"><span class="nb-emoji"><i class="ph ph-chart-bar"></i> </span>Chart Patterns</button>
+<button class="nb" data-t="indicators" onclick="go('indicators')"><span class="nb-emoji"><i class="ph ph-trend-up"></i> </span>Indicators</button>
+<button class="nb" data-t="setups" onclick="go('setups')"><span class="nb-emoji"><i class="ph ph-crosshair-simple"></i> </span>Trade Setups</button>
+<button class="nb" data-t="risk" onclick="go('risk')"><span class="nb-emoji"><i class="ph ph-shield"></i> </span>Risk Mgmt</button>
+<button class="nb" data-t="journal" onclick="go('journal')"><span class="nb-emoji"><i class="ph ph-notebook"></i> </span>Journal</button>
+<button class="nb" data-t="bookmarks" onclick="go('bookmarks')"><span class="nb-emoji"><i class="ph ph-star"></i> </span>Saved</button>
+<button class="nb" data-t="glossary" onclick="go('glossary')"><span class="nb-emoji"><i class="ph ph-book-open"></i> </span>Glossary</button>
+<button class="nb" data-t="academy" onclick="go('academy')"><span class="nb-emoji"><i class="ph ph-graduation-cap"></i> </span>Academy</button>
 </div>
 </nav>
 <main class="wrap">
@@ -1084,36 +1146,36 @@ body.light .g-ex{color:#718096;}
 <p>Candlestick ဖတ်နည်း · Chart Pattern မှတ်သားနည်း · Indicator သုံးနည်း · Trade Walkthrough · Risk ထိန်းချုပ်နည်း — အားလုံးကို တစ်နေရာတည်းတွင်။</p>
 </div>
 <div class="qcards">
-<div class="qc" onclick="go('candle')"><div class="qc-icon">🕯️</div><h3>Candlestick</h3><p>Anatomy, Candle အမျိုး ၁၅+, Timeframe, Psychology။</p></div>
-<div class="qc" onclick="go('patterns')"><div class="qc-icon">📊</div><h3>Chart Patterns</h3><p>Single / Multi-Candle · Reversal / Continuation · ၂၀+ Pattern</p></div>
-<div class="qc" onclick="go('indicators')"><div class="qc-icon">📈</div><h3>Indicators</h3><p>RSI, MACD, MA, BB, Stochastic, Volume, Combo</p></div>
-<div class="qc" onclick="go('setups')"><div class="qc-icon">🎯</div><h3>Trade Setups</h3><p>Real Walkthrough · Entry · SL · TP · Crypto Examples</p></div>
-<div class="qc" onclick="go('risk')"><div class="qc-icon">🛡️</div><h3>Risk Management</h3><p>Position Size Calculator, SL Guide, Trading Rules</p></div>
-<div class="qc" onclick="go('journal')"><div class="qc-icon">📓</div><h3>Trade Journal</h3><p>မှတ်တမ်းတင်ပြီး Win Rate ကို တိုးတက်အောင် လုပ်နိုင်။</p></div>
-<div class="qc" onclick="go('bookmarks')"><div class="qc-icon">⭐</div><h3>သိမ်းထားသော Pattern များ</h3><p>Pattern card များကို Bookmark လုပ်ထားပြီး မြန်မြန်ပြန်ရှာနိုင်။</p></div>
-<div class="qc" onclick="go('glossary')"><div class="qc-icon">📖</div><h3>Trading Glossary</h3><p>Trading အသုံးအနှုန်း 55+ ကို မြန်မာဘာသာဖြင့် ရှင်းလင်းဖော်ပြထားသည်။</p></div>
-<div class="qc qc-academy" onclick="go('academy')"><div class="qc-icon">🎓</div><h3>Academy</h3><p>Beginner မှ Advanced · Strategy, TA, Risk, Psychology · Quiz</p></div>
+<div class="qc" onclick="go('candle')"><div class="qc-icon"><i class="ph ph-flame"></i></div><h3>Candlestick</h3><p>Anatomy, Candle အမျိုး ၁၅+, Timeframe, Psychology။</p></div>
+<div class="qc" onclick="go('patterns')"><div class="qc-icon"><i class="ph ph-chart-bar"></i></div><h3>Chart Patterns</h3><p>Single / Multi-Candle · Reversal / Continuation · ၂၀+ Pattern</p></div>
+<div class="qc" onclick="go('indicators')"><div class="qc-icon"><i class="ph ph-trend-up"></i></div><h3>Indicators</h3><p>RSI, MACD, MA, BB, Stochastic, Volume, Combo</p></div>
+<div class="qc" onclick="go('setups')"><div class="qc-icon"><i class="ph ph-crosshair-simple"></i></div><h3>Trade Setups</h3><p>Real Walkthrough · Entry · SL · TP · Crypto Examples</p></div>
+<div class="qc" onclick="go('risk')"><div class="qc-icon"><i class="ph ph-shield"></i></div><h3>Risk Management</h3><p>Position Size Calculator, SL Guide, Trading Rules</p></div>
+<div class="qc" onclick="go('journal')"><div class="qc-icon"><i class="ph ph-notebook"></i></div><h3>Trade Journal</h3><p>မှတ်တမ်းတင်ပြီး Win Rate ကို တိုးတက်အောင် လုပ်နိုင်။</p></div>
+<div class="qc" onclick="go('bookmarks')"><div class="qc-icon"><i class="ph ph-star"></i></div><h3>သိမ်းထားသော Pattern များ</h3><p>Pattern card များကို Bookmark လုပ်ထားပြီး မြန်မြန်ပြန်ရှာနိုင်။</p></div>
+<div class="qc" onclick="go('glossary')"><div class="qc-icon"><i class="ph ph-book-open"></i></div><h3>Trading Glossary</h3><p>Trading အသုံးအနှုန်း 55+ ကို မြန်မာဘာသာဖြင့် ရှင်းလင်းဖော်ပြထားသည်။</p></div>
+<div class="qc qc-academy" onclick="go('academy')"><div class="qc-icon"><i class="ph ph-graduation-cap"></i></div><h3>Academy</h3><p>Beginner မှ Advanced · Strategy, TA, Risk, Psychology · Quiz</p></div>
 </div>
 </section>
 <!-- ═══════════════ CANDLESTICK ═══════════════ -->
 <section class="sec" id="candle">
 <div class="pg-hdr">
-<h2>🕯️ Candlestick အပြည့်အစုံ လေ့လာခန်း</h2>
+<h2><i class="ph ph-flame"></i> Candlestick အပြည့်အစုံ လေ့လာခန်း</h2>
 <p>Munehisa Homma (ဂျပန်၊ 1700s) တည်ထောင်ခဲ့သော Candlestick Chart ကို ယနေ့ Crypto Trader အားလုံး အသုံးပြုနေကြသည်။ Candle တစ်ချောင်းတွင် Open · High · Low · Close — ၄ ချက် ပါဝင်ပြီး ဈေးကွက်တစ်ခုလုံး၏ Sentiment ကို ပြသသည်။</p>
 </div>
 <!-- SUB TABS -->
 <div class="it-row" style="margin-bottom:1.5rem">
-<button class="it on" onclick="showC(this,'c-anat')">🔬 Anatomy</button>
-<button class="it" onclick="showC(this,'c-types')">📋 Candle Types</button>
-<button class="it" onclick="showC(this,'c-read')">🧠 ဖတ်နည်း Rules</button>
-<button class="it" onclick="showC(this,'c-tf')">⏱ Timeframe</button>
-<button class="it" onclick="showC(this,'c-psych')">💭 Psychology</button>
-<button class="it" onclick="showC(this,'c-adv')">⚡ Advanced</button>
+<button class="it on" onclick="showC(this,'c-anat')"><i class="ph ph-microscope"></i> Anatomy</button>
+<button class="it" onclick="showC(this,'c-types')"><i class="ph ph-clipboard-text"></i> Candle Types</button>
+<button class="it" onclick="showC(this,'c-read')"><i class="ph ph-brain"></i> ဖတ်နည်း Rules</button>
+<button class="it" onclick="showC(this,'c-tf')"><i class="ph ph-timer"></i> Timeframe</button>
+<button class="it" onclick="showC(this,'c-psych')"><i class="ph ph-chat-dots"></i> Psychology</button>
+<button class="it" onclick="showC(this,'c-adv')"><i class="ph ph-lightning"></i> Advanced</button>
 </div>
 <!-- ── ANATOMY ── -->
 <div class="ic on" id="c-anat">
 <div class="card">
-<div class="card-h">🔬 Candle Anatomy — OHLC ၄ ချက်</div>
+<div class="card-h"><i class="ph ph-microscope"></i> Candle Anatomy — OHLC ၄ ချက်</div>
 <div class="anat">
 <div>
 <div class="anat-vis">
@@ -1131,7 +1193,7 @@ body.light .g-ex{color:#718096;}
 <line stroke="#1e3257" stroke-width="1" x1="0" x2="8" y1="147" y2="147"></line>
 <line stroke="#1e3257" stroke-width="1" x1="0" x2="8" y1="188" y2="188"></line>
 </svg>
-<div style="font-size:.68rem;color:var(--bull);margin-top:.4rem;font-weight:600">📈 Bull Candle</div>
+<div style="font-size:.68rem;color:var(--bull);margin-top:.4rem;font-weight:600"><i class="ph ph-trend-up"></i> Bull Candle</div>
 </div>
 <div style="text-align:center">
 <svg height="200" overflow="visible" viewbox="0 0 64 200" width="64">
@@ -1147,7 +1209,7 @@ body.light .g-ex{color:#718096;}
 <line stroke="#1e3257" stroke-width="1" x1="0" x2="8" y1="147" y2="147"></line>
 <line stroke="#1e3257" stroke-width="1" x1="0" x2="8" y1="188" y2="188"></line>
 </svg>
-<div style="font-size:.68rem;color:var(--bear);margin-top:.4rem;font-weight:600">📉 Bear Candle</div>
+<div style="font-size:.68rem;color:var(--bear);margin-top:.4rem;font-weight:600"><i class="ph ph-trend-down"></i> Bear Candle</div>
 </div>
 </div>
 </div>
@@ -1177,12 +1239,12 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- Reading a single candle -->
 <div class="card">
-<div class="card-h">📖 Candle တစ်ချောင်းကို ဘယ်လိုဖတ်မလဲ</div>
+<div class="card-h"><i class="ph ph-book-open"></i> Candle တစ်ချောင်းကို ဘယ်လိုဖတ်မလဲ</div>
 <div class="g3">
 <div class="ib bull-b" style="margin:0">
 <strong>Step 1 — Color ကြည့်။</strong><br/>
-          🟢 Green = Close &gt; Open = Bull period<br/>
-          🔴 Red = Close &lt; Open = Bear period<br/>
+          <i class="ph ph-circle"></i> Green = Close &gt; Open = Bull period<br/>
+          <i class="ph ph-circle"></i> Red = Close &lt; Open = Bear period<br/>
 <em style="font-size:.72rem;color:var(--muted)">Platform တိုင်းအရ အရောင်မတူနိုင်သဖြင့် OHLC ကို စစ်ပါ။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
@@ -1221,136 +1283,136 @@ body.light .g-ex{color:#718096;}
 <!-- ── CANDLE TYPES ── -->
 <div class="ic" id="c-types">
 <div class="card">
-<div class="card-h">📋 Candle အမျိုးအစား အပြည့်အစုံ — Single Candle Patterns</div>
+<div class="card-h"><i class="ph ph-clipboard-text"></i> Candle အမျိုးအစား အပြည့်အစုံ — Single Candle Patterns</div>
 <!-- GROUP: Doji Family -->
 <div style="margin-bottom:1.25rem">
-<div style="font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)">⚡ Doji Family — Indecision &amp; Reversal</div>
+<div style="font-size:.78rem;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)"><i class="ph ph-lightning"></i> Doji Family — Indecision &amp; Reversal</div>
 <div class="cg">
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Standard Doji</span><span class="bd bd-neut">Indecision</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#f59e0b" stroke-width="1.8" x1="18" x2="18" y1="5" y2="42"></line><rect fill="#f59e0b" height="3" width="26" x="5" y="42"></rect><line stroke="#f59e0b" stroke-width="1.8" x1="18" x2="18" y1="45" y2="83"></line></svg></div>
 <div class="ct-desc">Open = Close — Buyer / Seller ညီမျှနေပြီး Market မဆုံးဖြတ်နိုင်သေး။ Wick ၂ ဖက် ညီမျှနိုင်။</div>
-<div class="ct-tip">💡 Trend ၏ ထိပ်/အောက်တွင် ပေါ်ပါက Reversal Warning။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Trend ၏ ထိပ်/အောက်တွင် ပေါ်ပါက Reversal Warning။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Dragonfly Doji</span><span class="bd bd-bull">Bullish Rev</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><rect fill="#00d4aa" height="3" width="26" x="5" y="10"></rect><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="13" y2="83"></line></svg></div>
 <div class="ct-desc">Open = Close = High — Lower wick ရှည်ရှည်သာ ။ Buyer တို့ Low မှ ပြင်းထန်စွာ ပြန်တွန်းတင်ကြောင်း ဖော်ပြ။</div>
-<div class="ct-tip">💡 Downtrend + Support တွင် = Strong Bull Reversal Signal။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Downtrend + Support တွင် = Strong Bull Reversal Signal။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Gravestone Doji</span><span class="bd bd-bear">Bearish Rev</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#ef4444" stroke-width="1.8" x1="18" x2="18" y1="5" y2="75"></line><rect fill="#ef4444" height="3" width="26" x="5" y="75"></rect></svg></div>
 <div class="ct-desc">Open = Close = Low — Upper wick ရှည်ရှည်သာ ။ Seller တို့ High မှ ပြင်းထန်စွာ ပြန်ဖိချကြောင်း ဖော်ပြ။</div>
-<div class="ct-tip">💡 Uptrend + Resistance တွင် = Strong Bear Reversal Signal။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Uptrend + Resistance တွင် = Strong Bear Reversal Signal။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Long-legged Doji</span><span class="bd bd-neut">High Uncertainty</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#f59e0b" stroke-width="1.8" x1="18" x2="18" y1="4" y2="42"></line><rect fill="#f59e0b" height="3" width="26" x="5" y="42"></rect><line stroke="#f59e0b" stroke-width="1.8" x1="18" x2="18" y1="45" y2="84"></line></svg></div>
 <div class="ct-desc">wick ၂ ဖက်လုံး ရှည်ရှည် + Body မရှိ — ပြင်းထန်သော Battle ဖြစ်ပြီး ကြားညပ်သည်။</div>
-<div class="ct-tip">💡 Breakout လာနိုင်သော်လည်း Direction မသေချာသေး။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Breakout လာနိုင်သော်လည်း Direction မသေချာသေး။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">4-Price Doji</span><span class="bd bd-neut">Rare</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><rect fill="#a78bfa" height="3" width="26" x="5" y="42"></rect></svg></div>
 <div class="ct-desc">Open = High = Low = Close — ဈေးမလှုပ်သလောက်ဖြစ်သော ရှားပါး Candle။</div>
-<div class="ct-tip">💡 Volume မရှိချိန် / Holiday period တွင် ပုံမှန်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Volume မရှိချိန် / Holiday period တွင် ပုံမှန်။</div>
 </div>
 </div>
 </div>
 <!-- GROUP: Marubozu -->
 <div style="margin-bottom:1.25rem">
-<div style="font-size:.78rem;font-weight:700;color:var(--bull);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)">💪 Marubozu Family — Pure Momentum</div>
+<div style="font-size:.78rem;font-weight:700;color:var(--bull);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)"><i class="ph ph-hand-fist"></i> Marubozu Family — Pure Momentum</div>
 <div class="cg">
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Bull Marubozu</span><span class="bd bd-bull">Pure Bull</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><rect fill="#00d4aa" height="80" rx="2" width="20" x="8" y="4"></rect></svg></div>
 <div class="ct-desc">Wick မပါ — Open = Low, Close = High — Buyer တစ်ဖက်တည်း ကြွင်းသည်။</div>
-<div class="ct-tip">💡 Trend ဆက်နိုင်ချေမြင့် — Pull-back မဖြစ်ဘဲ ဆက်သွားတတ်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Trend ဆက်နိုင်ချေမြင့် — Pull-back မဖြစ်ဘဲ ဆက်သွားတတ်။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Bear Marubozu</span><span class="bd bd-bear">Pure Bear</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><rect fill="#ef4444" height="80" rx="2" width="20" x="8" y="4"></rect></svg></div>
 <div class="ct-desc">Wick မပါ — Open = High, Close = Low — Seller တစ်ဖက်တည်း ကြွင်းသည်။</div>
-<div class="ct-tip">💡 Bear Trend Continuation — Strong Selling</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Bear Trend Continuation — Strong Selling</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Closing Marubozu</span><span class="bd bd-bull">Bull Variation</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="4" y2="16"></line><rect fill="#00d4aa" height="68" rx="2" width="20" x="8" y="16"></rect></svg></div>
 <div class="ct-desc">Upper wick မပါ — Close = High — ပိတ်ချိန်တွင် Buyer ပြင်းထန်။</div>
-<div class="ct-tip">💡 Bull Trend ဆက်ရန် Positive Signal။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Bull Trend ဆက်ရန် Positive Signal။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Opening Marubozu</span><span class="bd bd-bull">Continuation</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><rect fill="#00d4aa" height="68" rx="2" width="20" x="8" y="4"></rect><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="72" y2="84"></line></svg></div>
 <div class="ct-desc">Lower wick မပါ — Open = Low — ဖွင့်ချိန်မှ Buyer ပြင်းထန်။</div>
-<div class="ct-tip">💡 Trend Start မှ Strong Momentum။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Trend Start မှ Strong Momentum။</div>
 </div>
 </div>
 </div>
 <!-- GROUP: Hammer / Star Family -->
 <div style="margin-bottom:1.25rem">
-<div style="font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)">🔨 Hammer &amp; Star Family — Reversal Signals</div>
+<div style="font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)"><i class="ph ph-hammer"></i> Hammer &amp; Star Family — Reversal Signals</div>
 <div class="cg">
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Hammer</span><span class="bd bd-bull">Bullish Rev</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="4" y2="18"></line><rect fill="#00d4aa" height="20" rx="2" width="22" x="7" y="18"></rect><line stroke="#00d4aa" stroke-width="2.2" x1="18" x2="18" y1="38" y2="84"></line></svg></div>
 <div class="ct-desc">Body သေးသေး + Lower wick ≥ 2× Body — Downtrend ၏ Low မှ Buyer ပြန်ကြွင်း။</div>
-<div class="ct-tip">💡 Downtrend + Support Level = Reversal Setup</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Downtrend + Support Level = Reversal Setup</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Hanging Man</span><span class="bd bd-bear">Bearish Warn</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#ef4444" stroke-width="1.8" x1="18" x2="18" y1="4" y2="18"></line><rect fill="#ef4444" height="20" rx="2" width="22" x="7" y="18"></rect><line stroke="#ef4444" stroke-width="2.2" x1="18" x2="18" y1="38" y2="84"></line></svg></div>
 <div class="ct-desc">Hammer shape — Uptrend တွင် ပေါ်လာပါက Selling Pressure ဝင်လာနိုင်ကြောင်း သတိပေး။</div>
-<div class="ct-tip">💡 Uptrend ၏ Top Warning — Next Candle ကိုစောင့်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Uptrend ၏ Top Warning — Next Candle ကိုစောင့်။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Inverted Hammer</span><span class="bd bd-bull">Possible Bull</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="2.2" x1="18" x2="18" y1="4" y2="50"></line><rect fill="#00d4aa" height="20" rx="2" width="22" x="7" y="50"></rect><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="70" y2="84"></line></svg></div>
 <div class="ct-desc">Body သေး + Upper wick ≥ 2× — Downtrend တွင် Buyer များ တဖြည်းဖြည်း ဝင်လာကြောင်း ဖော်ပြ။</div>
-<div class="ct-tip">💡 Confirmation မဖြစ်မနေ အတည်ပြုချက်ယူပါ။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Confirmation မဖြစ်မနေ အတည်ပြုချက်ယူပါ။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Shooting Star</span><span class="bd bd-bear">Bearish Rev</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#ef4444" stroke-width="2.2" x1="18" x2="18" y1="4" y2="50"></line><rect fill="#ef4444" height="20" rx="2" width="22" x="7" y="50"></rect><line stroke="#ef4444" stroke-width="1.8" x1="18" x2="18" y1="70" y2="84"></line></svg></div>
 <div class="ct-desc">Body သေး + Upper wick ≥ 2× — Uptrend ထိပ်တွင် Seller ဖိချကြောင်း ဖော်ပြ။</div>
-<div class="ct-tip">💡 Uptrend + Resistance = Strong Top Signal</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Uptrend + Resistance = Strong Top Signal</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Pin Bar Bull</span><span class="bd bd-bull">PA Favorite</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="4" y2="24"></line><rect fill="#00d4aa" height="14" rx="2" width="18" x="9" y="24"></rect><line stroke="#00d4aa" stroke-width="2.8" x1="18" x2="18" y1="38" y2="84"></line></svg></div>
 <div class="ct-desc">Lower wick ≥ 3× Body — Price Action Trader ၏ #1 Setup — Support Rejection။</div>
-<div class="ct-tip">💡 wick ရှည်လေ Rejection ပြင်းလေ။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> wick ရှည်လေ Rejection ပြင်းလေ။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Pin Bar Bear</span><span class="bd bd-bear">PA Favorite</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#ef4444" stroke-width="2.8" x1="18" x2="18" y1="4" y2="50"></line><rect fill="#ef4444" height="14" rx="2" width="18" x="9" y="50"></rect><line stroke="#ef4444" stroke-width="1.8" x1="18" x2="18" y1="64" y2="84"></line></svg></div>
 <div class="ct-desc">Upper wick ≥ 3× Body — Resistance Rejection — Smart Money ရောင်းထုတ်နေကြောင်း ဖော်ပြ။</div>
-<div class="ct-tip">💡 Resistance ကြောင်း အခိုင်မာဆုံး Signal။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Resistance ကြောင်း အခိုင်မာဆုံး Signal။</div>
 </div>
 </div>
 </div>
 <!-- GROUP: Spinning / High Wave -->
 <div>
-<div style="font-size:.78rem;font-weight:700;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)">🌀 Spinning &amp; Indecision</div>
+<div style="font-size:.78rem;font-weight:700;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)"><i class="ph ph-spiral"></i> Spinning &amp; Indecision</div>
 <div class="cg">
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Spinning Top</span><span class="bd bd-neut">Weak Momentum</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="5" y2="28"></line><rect fill="#00d4aa" height="30" rx="2" width="20" x="8" y="28"></rect><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="58" y2="83"></line></svg></div>
 <div class="ct-desc">Body အလတ် + wick ၂ ဖက် — Market မဆုံးဖြတ်နိုင်သေးသော Pause အနေအထား။</div>
-<div class="ct-tip">💡 Continuation မဟုတ် Reversal မဟုတ် — စောင့်ကြည့်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Continuation မဟုတ် Reversal မဟုတ် — စောင့်ကြည့်။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">High Wave</span><span class="bd bd-neut">Extreme</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#a78bfa" stroke-width="1.8" x1="18" x2="18" y1="3" y2="36"></line><rect fill="#a78bfa" height="16" rx="2" width="16" x="10" y="36"></rect><line stroke="#a78bfa" stroke-width="1.8" x1="18" x2="18" y1="52" y2="85"></line></svg></div>
 <div class="ct-desc">Body ကလေးပဲ + wick ၂ ဖက်လုံး ရှည်မြင့် — Extreme Volatility။</div>
-<div class="ct-tip">💡 Major News / Event ချိန်တွင် ပုံမှန်ဖြစ်တတ်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Major News / Event ချိန်တွင် ပုံမှန်ဖြစ်တတ်။</div>
 </div>
 <div class="ct">
 <div class="ct-top"><span class="ct-name">Exhaustion Candle</span><span class="bd bd-neut">Trend End</span></div>
 <div class="ct-svg"><svg height="88" viewbox="0 0 36 88" width="36"><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="3" y2="18"></line><rect fill="#00d4aa" height="55" opacity=".55" rx="2" width="22" x="7" y="18"></rect><line stroke="#00d4aa" stroke-width="1.8" x1="18" x2="18" y1="73" y2="85"></line></svg></div>
 <div class="ct-desc">Uptrend ၏ ကြာမြင့်ပြီးနောက် ဆက်တိုက် Bull Candle ကြီးများ = Climax / Blow-off Top။</div>
-<div class="ct-tip">💡 Volume ပြင်းပြင်းနဲ့ ပါက Trend အဆုံးသို့ နီးလာနိုင်။</div>
+<div class="ct-tip"><i class="ph ph-lightbulb"></i> Volume ပြင်းပြင်းနဲ့ ပါက Trend အဆုံးသို့ နီးလာနိုင်။</div>
 </div>
 </div>
 </div>
@@ -1359,7 +1421,7 @@ body.light .g-ex{color:#718096;}
 <!-- ── READING RULES ── -->
 <div class="ic" id="c-read">
 <div class="card">
-<div class="card-h">🧠 Candle ဖတ်ရာ နည်းလမ်းများ</div>
+<div class="card-h"><i class="ph ph-brain"></i> Candle ဖတ်ရာ နည်းလမ်းများ</div>
 <div class="g2">
 <div style="display:flex;flex-direction:column;gap:.7rem">
 <div class="ib bull-b" style="margin:0">
@@ -1409,7 +1471,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- Market structure -->
 <div class="card">
-<div class="card-h">📐 Market Structure — Candle နဲ့ ဖတ်နည်း</div>
+<div class="card-h"><i class="ph ph-ruler"></i> Market Structure — Candle နဲ့ ဖတ်နည်း</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>Structure</th><th>Candle Pattern</th><th>ဘာဆိုလိုသည်</th><th>Strategy</th></tr>
@@ -1426,7 +1488,7 @@ body.light .g-ex{color:#718096;}
 <!-- ── TIMEFRAME ── -->
 <div class="ic" id="c-tf">
 <div class="card">
-<div class="card-h">⏱ Timeframe — Candle ဖတ်သော အချိန်ကြာ</div>
+<div class="card-h"><i class="ph ph-timer"></i> Timeframe — Candle ဖတ်သော အချိန်ကြာ</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>Timeframe</th><th>တစ်ချောင်း = ဘယ်လောက်</th><th>Trader Type</th><th>Trade ကြာချိန်</th><th>Noise Level</th><th>Recommend</th></tr>
@@ -1434,19 +1496,19 @@ body.light .g-ex{color:#718096;}
 <tr><td style="font-family:monospace;color:var(--accent)">3m / 5m</td><td>3–5 မိနစ်</td><td>Scalper</td><td>မိနစ် ၅–၃၀</td><td>⬛⬛⬛⬛ Very High</td><td>Experienced</td></tr>
 <tr><td style="font-family:monospace;color:var(--accent)">15m</td><td>15 မိနစ်</td><td>Day Trader</td><td>နာရီပိုင်း</td><td>⬛⬛⬛ High</td><td>Intermediate</td></tr>
 <tr><td style="font-family:monospace;color:var(--accent)">30m / 1H</td><td>30 မိနစ် – 1 နာရီ</td><td>Day/Swing</td><td>တစ်နေ့ – ၂ ရက်</td><td>⬛⬛ Medium</td><td>Intermediate+</td></tr>
-<tr><td style="font-family:monospace;color:var(--gold)">4H ⭐</td><td>4 နာရီ</td><td>Swing Trader</td><td>၂–၇ ရက်</td><td>⬛ Low</td><td><strong>Beginner Best</strong></td></tr>
+<tr><td style="font-family:monospace;color:var(--gold)">4H <i class="ph ph-star"></i></td><td>4 နာရီ</td><td>Swing Trader</td><td>၂–၇ ရက်</td><td>⬛ Low</td><td><strong>Beginner Best</strong></td></tr>
 <tr><td style="font-family:monospace;color:var(--accent)">1D</td><td>တစ်နေ့</td><td>Position/Swing</td><td>ရက်သတ္တပတ် – လ</td><td>☐ Very Low</td><td>All Levels</td></tr>
 <tr><td style="font-family:monospace;color:var(--accent)">1W / 1M</td><td>တစ်ပတ် / တစ်လ</td><td>Investor</td><td>လ – နှစ်</td><td>☐ Minimal</td><td>Long-term</td></tr>
 </table>
 </div>
-<div class="ib gold-b" style="margin-top:1rem;margin-bottom:0"><strong>⭐ Top-Down Multi-Timeframe Method:</strong><br/>
+<div class="ib gold-b" style="margin-top:1rem;margin-bottom:0"><strong><i class="ph ph-star"></i> Top-Down Multi-Timeframe Method:</strong><br/>
       Step 1 → 1D/1W: Overall Trend Direction သိမည်။<br/>
       Step 2 → 4H: Pattern + Entry Zone ရှာမည်။<br/>
       Step 3 → 1H/15m: Precise Entry Timing ရှာမည်။<br/>
 <em style="font-size:.73rem">Rule: Higher TF Trend နဲ့ ဆန့်ကျင်သော Trade မဝင်ပါနှင့်။</em></div>
 </div>
 <div class="card">
-<div class="card-h">📊 Same Pattern — Different Timeframe = Different Weight</div>
+<div class="card-h"><i class="ph ph-chart-bar"></i> Same Pattern — Different Timeframe = Different Weight</div>
 <div class="g3">
 <div class="ib bear-b" style="margin:0"><strong>15m Bullish Engulfing</strong><br/>Signal Strength = Low<br/>Noise များသောကြောင့် False Signal ဖြစ်နိုင်ချေ မြင့်။<br/>Volume Spike မဖြစ်မနေ ပါဖို့လိုသည်။</div>
 <div class="ib gold-b" style="margin:0"><strong>4H Bullish Engulfing</strong><br/>Signal Strength = Medium-High<br/>Beginner အတွက် သင့်တော်<br/>Indicator Confirm တစ်ခုနှင့် ပေါင်းသုံး။</div>
@@ -1457,33 +1519,33 @@ body.light .g-ex{color:#718096;}
 <!-- ── PSYCHOLOGY ── -->
 <div class="ic" id="c-psych">
 <div class="card">
-<div class="card-h">💭 Candle Psychology — ဈေးကွက် Emotion ကို ဖတ်ခြင်း</div>
+<div class="card-h"><i class="ph ph-chat-dots"></i> Candle Psychology — ဈေးကွက် Emotion ကို ဖတ်ခြင်း</div>
 <div class="g2">
 <div style="display:flex;flex-direction:column;gap:.75rem">
 <div class="ib bull-b" style="margin:0">
-<strong>😤 FOMO Buying Candle</strong><br/>
+<strong><i class="ph ph-smiley-angry"></i> FOMO Buying Candle</strong><br/>
             ဈေးမြန်မြန်တက်ချိန် Retail Trader Late Buy ဝင် → ကြီးသော Bull Marubozu ပေါ် → ထိပ်တွင် Retail ကိုင်ကျန် → Smart Money ထွက် → ကျသွား။<br/>
 <em style="font-size:.72rem;color:var(--muted)">Pattern: Exhaustion Candle + Volume Spike at Top</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong>😰 Panic Selling Candle</strong><br/>
+<strong><i class="ph ph-smiley-nervous"></i> Panic Selling Candle</strong><br/>
             ဈေးကျချိန် Fear ဖြင့် ရောင်းချ → ကြီးသော Bear Candle ± Long Lower Wick → Smart Money ဝယ်သိမ်း → Dragonfly Doji / Hammer ပေါ်။<br/>
 <em style="font-size:.72rem;color:var(--muted)">Pattern: High Volume Bear Candle + Hammer</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong>🤑 Greed at Top</strong><br/>
+<strong><i class="ph ph-money-wavy"></i> Greed at Top</strong><br/>
             Parabolic Rise → ဆက်တိုက် Bull Candles → "Price Only Goes Up" mentality → Sudden Reversal → Shooting Star / Bearish Engulfing။<br/>
 <em style="font-size:.72rem;color:var(--muted)">Pattern: Climax + Reversal Pattern</em>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:.75rem">
 <div class="ib purple-b" style="margin:0">
-<strong>🐋 Smart Money Accumulation</strong><br/>
+<strong><i class="ph ph-fish-simple"></i> Smart Money Accumulation</strong><br/>
             Downtrend ၏ Low zone တွင် Small Body + Long Lower Wick Candles ဆက်တိုက် → Retail မမြင်သော Stealth Buying → Volume တိုးလာ → Breakout။<br/>
 <em style="font-size:.72rem;color:var(--muted)">Pattern: Dragonfly Doji clusters + Volume</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong>🏦 Institutional Distribution</strong><br/>
+<strong><i class="ph ph-bank"></i> Institutional Distribution</strong><br/>
             Uptrend ၏ High zone တွင် Small Body + Long Upper Wick ဆက်တိုက် → Retail ဝယ်နေချိန် Whale ရောင်း → Volume မြင့်ပြီး ကျ။<br/>
 <em style="font-size:.72rem;color:var(--muted)">Pattern: Shooting Star / Gravestone Doji clusters</em>
 </div>
@@ -1496,7 +1558,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">🎭 Wyckoff Market Cycle — Candle Pattern နဲ့ ချိတ်ဆက်ကြည့်ခြင်း</div>
+<div class="card-h"><i class="ph ph-masks-theater"></i> Wyckoff Market Cycle — Candle Pattern နဲ့ ချိတ်ဆက်ကြည့်ခြင်း</div>
 <div class="g2">
 <div>
 <div style="background:var(--bg3);border-radius:10px;padding:1.1rem;font-size:.8rem;line-height:2">
@@ -1522,7 +1584,7 @@ body.light .g-ex{color:#718096;}
 <!-- ── ADVANCED ── -->
 <div class="ic" id="c-adv">
 <div class="card">
-<div class="card-h">⚡ Advanced Candle Concepts</div>
+<div class="card-h"><i class="ph ph-lightning"></i> Advanced Candle Concepts</div>
 <div class="g2">
 <div style="display:flex;flex-direction:column;gap:.75rem">
 <div class="ib bull-b" style="margin:0">
@@ -1574,7 +1636,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">📊 Candle Quality Checklist — Trade ဝင်ခင် စစ်ဆေးရမည်</div>
+<div class="card-h"><i class="ph ph-chart-bar"></i> Candle Quality Checklist — Trade ဝင်ခင် စစ်ဆေးရမည်</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>#</th><th>Question</th><th>Yes</th><th>No</th></tr>
@@ -1590,12 +1652,12 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- ─── ADVANCED SECTION ─── -->
 <div class="card" style="border-color:rgba(167,139,250,.3)">
-<div class="card-h" style="color:var(--purple)">🔭 Advanced Candle Analysis — Institutional Price Action</div>
+<div class="card-h" style="color:var(--purple)"><i class="ph ph-binoculars"></i> Advanced Candle Analysis — Institutional Price Action</div>
 <p style="color:var(--muted3);font-size:.83rem;margin-bottom:1.25rem;line-height:1.8">Smart Money နဲ့ Institutional Trader များ Candle ကို ဘယ်လို ဖတ်သလဲ — Order Flow, Liquidity, Manipulation Detection။</p>
 <div class="g2" style="gap:1rem">
 <div>
 <div class="ib purple-b" style="margin:0 0 .75rem">
-<strong style="color:var(--purple)">🏦 Institutional Candle Signatures</strong><br/><br/>
+<strong style="color:var(--purple)"><i class="ph ph-bank"></i> Institutional Candle Signatures</strong><br/><br/>
 <strong>Stop Hunt Candle</strong> — ရုတ်တရက် Long Wick ဖြင့် Key Level ကို ကျော်ပြီး ပြန်ဝင် → Liquidity Grab။<br/>
 <em style="color:var(--muted3)">ဥပမာ: Support 100 ကို 98 ထိဆင်း၊ Candle Close 102 — Stop များ ချုပ်ပြီး Bull Run။</em><br/><br/>
 <strong>Absorption Candle</strong> — Volume မြင့်မြင့်နဲ့ Body သေး → Seller/Buyer များ Absorbed ဖြစ်နေ။<br/>
@@ -1604,7 +1666,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Bull Climax = Selling Climax မဆိုလိုဘဲ — Context ကိုကြည့်။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong style="color:var(--gold)">📦 Order Block Candle Reading</strong><br/><br/>
+<strong style="color:var(--gold)"><i class="ph ph-package"></i> Order Block Candle Reading</strong><br/><br/>
 <strong>Bullish Order Block</strong> = Uptrend မဖြစ်ခင် နောက်ဆုံး Bear Candle — Institutional များဝင်ယူလေ့ရှိသော Buy Zone။<br/>
 <strong>Bearish Order Block</strong> = Downtrend မဖြစ်ခင် နောက်ဆုံး Bull Candle — Institutional များရောင်းလေ့ရှိသော Sell Zone။<br/>
 <strong>Breaker Block</strong> = OB ကို Break ပြီးနောက် Flip ဖြစ်သော Level — Support မှ Resistance (သို့) vice versa။<br/><br/>
@@ -1613,7 +1675,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <div>
 <div class="ib bull-b" style="margin:0 0 .75rem">
-<strong style="color:var(--bull)">🌊 Liquidity Concepts — Candle အပေါ် အကျိုးသက်ရောက်မှု။</strong><br/><br/>
+<strong style="color:var(--bull)"><i class="ph ph-waves"></i> Liquidity Concepts — Candle အပေါ် အကျိုးသက်ရောက်မှု။</strong><br/><br/>
 <strong>Equal Highs (EQH)</strong> = ထိပ် ၂ ခု တူညီ → Liquidity Resting Zone — Break Expected။<br/>
 <strong>Equal Lows (EQL)</strong> = အောက်ဆုံး ၂ ခု တူညီ → Liquidity Resting Zone — Break Expected။<br/>
 <strong>BSL (Buy-Side Liquidity)</strong> = EQH ထက်မြင့်တဲ့ နေရာ — Stop Hunt Target။<br/>
@@ -1621,7 +1683,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Candle racks EQH/EQL → ပြန်ဝင်မလဲ ကြည့် → ICT Entry။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="color:var(--bear)">🕵️ Manipulation Pattern Detection</strong><br/><br/>
+<strong style="color:var(--bear)"><i class="ph ph-detective"></i>️ Manipulation Pattern Detection</strong><br/><br/>
 <strong>Turtle Soup</strong> = Previous High/Low Break → Immediate Reversal Candle → Fade the Break<br/>
 <strong>Spring</strong> (Wyckoff) = Support ကိုကျော်ပြီး Candle Close Above → Bear Trap။<br/>
 <strong>UTAD</strong> (Wyckoff) = Resistance ကိုကျော်ပြီး Candle Close Below → Bull Trap။<br/>
@@ -1632,7 +1694,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">🎯 Candle Context Matrix — မည်သည့် Candle ကို မည်သည့်အခြေအနေတွင် ယုံကြည်မည်</div>
+<div class="card-h"><i class="ph ph-crosshair-simple"></i> Candle Context Matrix — မည်သည့် Candle ကို မည်သည့်အခြေအနေတွင် ယုံကြည်မည်</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>Candle Type</th><th>Trend Context</th><th>Volume</th><th>Key Level</th><th>Signal Strength</th><th>Action</th></tr>
@@ -1650,7 +1712,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">🔄 Multi-Timeframe Candle Alignment — Confluence Reading</div>
+<div class="card-h"><i class="ph ph-arrows-clockwise"></i> Multi-Timeframe Candle Alignment — Confluence Reading</div>
 <div class="g2">
 <div>
 <div class="ib bull-b" style="margin:0 0 .75rem">
@@ -1694,7 +1756,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">📐 Fibonacci + Candle Pattern Combination — Pro Entry Method</div>
+<div class="card-h"><i class="ph ph-ruler"></i> Fibonacci + Candle Pattern Combination — Pro Entry Method</div>
 <div class="g2">
 <div class="ib bull-b" style="margin:0">
 <strong>Golden Ratio Entry (0.618 Retracement + Candle)</strong><br/><br/>
@@ -1719,30 +1781,30 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">💎 Pro Trader Candle Reading Secrets — အတွေ့အကြုံ Traders သိသောအရာ</div>
+<div class="card-h"><i class="ph ph-diamond"></i> Pro Trader Candle Reading Secrets — အတွေ့အကြုံ Traders သိသောအရာ</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.75rem">
 <div class="ib" style="border-left:3px solid var(--bull);margin:0;background:rgba(0,212,170,.04)">
-<strong>🎯 Secret #1 — Candle Close သည် Wick ထက် ၁၀ ဆ အရေးကြီး။</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #1 — Candle Close သည် Wick ထက် ၁၀ ဆ အရေးကြီး။</strong><br/>
           Price ဘယ်မှာ Close လဲ သည် Candle ၏ အစစ်အမှန် Story — Wick သည် Journey, Close သည် Verdict။
         </div>
 <div class="ib" style="border-left:3px solid var(--gold);margin:0;background:rgba(245,158,11,.04)">
-<strong>🎯 Secret #2 — "Big" ဆိုတာ ATR နဲ့ Relative ဖြစ်သည်။</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #2 — "Big" ဆိုတာ ATR နဲ့ Relative ဖြစ်သည်။</strong><br/>
           BTC $500 Move = ATR $3000 ရှိလျှင် ငယ်သော Candle။ ATR $300 ရှိလျှင် ကြီးသော Candle — Context Always Wins။
         </div>
 <div class="ib" style="border-left:3px solid var(--purple);margin:0;background:rgba(167,139,250,.04)">
-<strong>🎯 Secret #3 — 3rd Test သည် Breakout ဖြစ်နိုင်မြင့်။</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #3 — 3rd Test သည် Breakout ဖြစ်နိုင်မြင့်။</strong><br/>
           Support/Resistance ကို ပထမ Touch = Strong, ဒုတိယ = Weaker, တတိယ = Break ဖြစ်နိုင်မြင့်ဆုံး — Candle Pattern စစ်ဆေး။
         </div>
 <div class="ib" style="border-left:3px solid var(--bear);margin:0;background:rgba(239,68,68,.04)">
-<strong>🎯 Secret #4 — Engulfing Candle ၏ Opening Gap။</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #4 — Engulfing Candle ၏ Opening Gap။</strong><br/>
           Bull Engulfing ၏ Open = Bear Candle Close ထက် နိမ့်ပြီး Close = Bear Open ထက် မြင့်မှသာ True Engulfing — Gap မပါလျှင် Strength နည်း။
         </div>
 <div class="ib" style="border-left:3px solid var(--bull);margin:0;background:rgba(0,212,170,.04)">
-<strong>🎯 Secret #5 — "No Trade" သည် Trade တစ်ခု။</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #5 — "No Trade" သည် Trade တစ်ခု။</strong><br/>
           Conflicting Candle Signals = Skip = Win Rate မြင့်သည် — Best Traders သည် Selective Entry ဖြင့် Trade Count နည်းပြီး Win Rate မြင့်။
         </div>
 <div class="ib" style="border-left:3px solid var(--gold);margin:0;background:rgba(245,158,11,.04)">
-<strong>🎯 Secret #6 — Volume Precedes Price</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Secret #6 — Volume Precedes Price</strong><br/>
           Volume Spike → Next Candle Direction = Volume ၏ Buyer/Seller Pressure ပြ — Low Volume Reversal Candle = Weak, High Volume = Institutional။
         </div>
 </div>
@@ -1752,23 +1814,23 @@ body.light .g-ex{color:#718096;}
 <!-- ═══════════════ CHART PATTERNS ═══════════════ -->
 <section class="sec" id="patterns">
 <div class="pg-hdr">
-<h2>📊 Chart Patterns Encyclopedia</h2>
+<h2><i class="ph ph-chart-bar"></i> Chart Patterns Encyclopedia</h2>
 <p>Pattern တစ်ခုချင်းစီကို နှိပ်ပြီး Entry · SL · Target · Reliability ကို အသေးစိတ် ဖတ်နိုင်သည် — Single Candle မှ Complex Formation ထိ ၂၀+ Pattern။</p>
 </div>
 <!-- FILTER -->
 <div class="pf-row">
-<button class="pf on" onclick="fp(this,'all')">🔵 All</button>
-<button class="pf" onclick="fp(this,'bull')">📈 Bullish</button>
-<button class="pf" onclick="fp(this,'bear')">📉 Bearish</button>
-<button class="pf" onclick="fp(this,'neut')">⚠️ Neutral</button>
-<button class="pf" onclick="fp(this,'rev')">🔄 Reversal</button>
+<button class="pf on" onclick="fp(this,'all')"><i class="ph ph-circle"></i> All</button>
+<button class="pf" onclick="fp(this,'bull')"><i class="ph ph-trend-up"></i> Bullish</button>
+<button class="pf" onclick="fp(this,'bear')"><i class="ph ph-trend-down"></i> Bearish</button>
+<button class="pf" onclick="fp(this,'neut')"><i class="ph ph-warning"></i> Neutral</button>
+<button class="pf" onclick="fp(this,'rev')"><i class="ph ph-arrows-clockwise"></i> Reversal</button>
 <button class="pf" onclick="fp(this,'cont')">➡️ Continuation</button>
 <button class="pf" onclick="fp(this,'single')">1️⃣ Single</button>
-<button class="pf" onclick="fp(this,'multi')">🔢 Multi</button>
+<button class="pf" onclick="fp(this,'multi')"><i class="ph ph-hash"></i> Multi</button>
 </div>
 <div class="pgrid" id="pgrid">
 <div class="pc" data-c="bull rev single" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Bullish Engulfing</span><span class="bd bd-bull">📈 Bullish Rev</span></div>
+<div class="pc-head"><span class="pc-name">Bullish Engulfing</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Bullish Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="7" y2="18"></line><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="56" y2="68"></line></g>
 <rect class="ca-bear-body" data-ca="" fill="#ef4444" height="38" rx="2" style="animation:caGrowDown .5s .2s both" width="24" x="14" y="18"></rect>
@@ -1791,7 +1853,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev single" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Bearish Engulfing</span><span class="bd bd-bear">📉 Bearish Rev</span></div>
+<div class="pc-head"><span class="pc-name">Bearish Engulfing</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Bearish Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="7" y2="18"></line><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="56" y2="68"></line></g>
 <rect data-ca="" fill="#00d4aa" height="38" rx="2" style="animation:caGrowDown .5s .2s both" width="24" x="14" y="18"></rect>
@@ -1810,7 +1872,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Morning Star</span><span class="bd bd-bull">📈 3-Candle Rev</span></div>
+<div class="pc-head"><span class="pc-name">Morning Star</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> 3-Candle Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="19" x2="19" y1="7" y2="12"></line><line stroke="#ef4444" stroke-width="1.5" x1="19" x2="19" y1="70" y2="80"></line></g>
 <rect data-ca="" fill="#ef4444" height="58" rx="2" style="animation:caGrowDown .5s .2s both" width="28" x="5" y="12"></rect>
@@ -1832,7 +1894,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Evening Star</span><span class="bd bd-bear">📉 3-Candle Rev</span></div>
+<div class="pc-head"><span class="pc-name">Evening Star</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> 3-Candle Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="19" x2="19" y1="30" y2="40"></line><line stroke="#00d4aa" stroke-width="1.5" x1="19" x2="19" y1="96" y2="103"></line></g>
 <rect data-ca="" fill="#00d4aa" height="56" rx="2" style="animation:caGrowUp .5s .2s both" width="28" x="5" y="40"></rect>
@@ -1852,7 +1914,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Morning Doji Star</span><span class="bd bd-bull">📈 Stronger Rev</span></div>
+<div class="pc-head"><span class="pc-name">Morning Doji Star</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Stronger Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="19" x2="19" y1="7" y2="14"></line><line stroke="#ef4444" stroke-width="1.5" x1="19" x2="19" y1="70" y2="80"></line></g>
 <rect data-ca="" fill="#ef4444" height="56" rx="2" style="animation:caGrowDown .5s .2s both" width="28" x="5" y="14"></rect>
@@ -1870,7 +1932,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Bullish Harami</span><span class="bd bd-bull">📈 Early Warning</span></div>
+<div class="pc-head"><span class="pc-name">Bullish Harami</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Early Warning</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="6" y2="18"></line><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="90" y2="102"></line></g>
 <rect data-ca="" fill="#ef4444" height="72" rx="2" style="animation:caGrowDown .5s .2s both" width="28" x="12" y="18"></rect>
@@ -1887,7 +1949,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Bearish Harami</span><span class="bd bd-bear">📉 Early Warning</span></div>
+<div class="pc-head"><span class="pc-name">Bearish Harami</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Early Warning</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="6" y2="18"></line><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="90" y2="102"></line></g>
 <rect data-ca="" fill="#00d4aa" height="72" rx="2" style="animation:caGrowUp .5s .2s both" width="28" x="12" y="18"></rect>
@@ -1902,7 +1964,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Three White Soldiers</span><span class="bd bd-bull">📈 Strong Bull</span></div>
+<div class="pc-head"><span class="pc-name">Three White Soldiers</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Strong Bull</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .2s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="21" x2="21" y1="50" y2="58"></line></g>
 <rect data-ca="" fill="#00d4aa" height="45" rx="2" style="animation:caGrowUp .45s .2s both" width="26" x="8" y="58"></rect>
@@ -1922,7 +1984,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Three Black Crows</span><span class="bd bd-bear">📉 Strong Bear</span></div>
+<div class="pc-head"><span class="pc-name">Three Black Crows</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Strong Bear</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <rect data-ca="" fill="#ef4444" height="45" rx="2" style="animation:caGrowDown .45s .1s both" width="26" x="8" y="5"></rect>
 <g data-ca="" style="animation:caFadeIn .2s .5s both"><line stroke="#ef4444" stroke-width="1.5" x1="21" x2="21" y1="50" y2="60"></line></g>
@@ -1940,7 +2002,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Piercing Line</span><span class="bd bd-bull">📈 Bullish Rev</span></div>
+<div class="pc-head"><span class="pc-name">Piercing Line</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Bullish Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="7" y2="16"></line><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="80" y2="94"></line></g>
 <rect data-ca="" fill="#ef4444" height="64" rx="2" style="animation:caGrowDown .5s .2s both" width="26" x="13" y="16"></rect>
@@ -1957,7 +2019,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Dark Cloud Cover</span><span class="bd bd-bear">📉 Bearish Rev</span></div>
+<div class="pc-head"><span class="pc-name">Dark Cloud Cover</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Bearish Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="7" y2="18"></line><line stroke="#00d4aa" stroke-width="1.5" x1="26" x2="26" y1="80" y2="94"></line></g>
 <rect data-ca="" fill="#00d4aa" height="62" rx="2" style="animation:caGrowUp .5s .2s both" width="26" x="13" y="18"></rect>
@@ -1973,7 +2035,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Tweezer Bottom</span><span class="bd bd-bull">📈 Double Support</span></div>
+<div class="pc-head"><span class="pc-name">Tweezer Bottom</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Double Support</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="28" x2="28" y1="8" y2="20"></line><line stroke="#ef4444" stroke-width="2" x1="28" x2="28" y1="60" y2="90"></line></g>
 <rect data-ca="" fill="#ef4444" height="40" rx="2" style="animation:caGrowDown .45s .2s both" width="24" x="16" y="20"></rect>
@@ -1991,7 +2053,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Tweezer Top</span><span class="bd bd-bear">📉 Double Resistance</span></div>
+<div class="pc-head"><span class="pc-name">Tweezer Top</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Double Resistance</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="2" x1="28" x2="28" y1="18" y2="48"></line><line stroke="#00d4aa" stroke-width="1.5" x1="28" x2="28" y1="88" y2="100"></line></g>
 <rect data-ca="" fill="#00d4aa" height="40" rx="2" style="animation:caGrowUp .45s .2s both" width="24" x="16" y="48"></rect>
@@ -2008,7 +2070,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Bullish Kicker</span><span class="bd bd-bull">📈 အအားကောင်းဆုံး Rev</span></div>
+<div class="pc-head"><span class="pc-name">Bullish Kicker</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> အအားကောင်းဆုံး Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="26" x2="26" y1="6" y2="18"></line></g>
 <rect data-ca="" fill="#ef4444" height="62" rx="2" style="animation:caGrowDown .5s .2s both" width="28" x="12" y="18"></rect>
@@ -2027,7 +2089,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="neut cont multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Inside Bar</span><span class="bd bd-neut">⚠️ Breakout Setup</span></div>
+<div class="pc-head"><span class="pc-name">Inside Bar</span><span class="bd bd-neut"><i class="ph ph-warning"></i> Breakout Setup</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 95 108" width="95">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#8facc8" stroke-width="1.5" x1="28" x2="28" y1="5" y2="17"></line><line stroke="#8facc8" stroke-width="1.5" x1="28" x2="28" y1="95" y2="103"></line></g>
 <rect data-ca="" fill="#8facc8" height="78" opacity=".45" rx="2" style="animation:caGrowDown .5s .2s both" width="28" x="14" y="17"></rect>
@@ -2045,7 +2107,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull cont multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Rising Three Methods</span><span class="bd bd-bull">📈 Continuation</span></div>
+<div class="pc-head"><span class="pc-name">Rising Three Methods</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Continuation</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 130 108" width="130">
 <g data-ca="" style="animation:caFadeIn .2s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="15" x2="15" y1="20" y2="28"></line></g>
 <rect data-ca="" fill="#00d4aa" height="60" rx="2" style="animation:caGrowUp .5s .2s both" width="22" x="4" y="28"></rect>
@@ -2065,7 +2127,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear cont multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Falling Three Methods</span><span class="bd bd-bear">📉 Continuation</span></div>
+<div class="pc-head"><span class="pc-name">Falling Three Methods</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Continuation</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 130 108" width="130">
 <rect data-ca="" fill="#ef4444" height="60" rx="2" style="animation:caGrowDown .5s .1s both" width="22" x="4" y="8"></rect>
 <g data-ca="" style="animation:caFadeIn .2s .5s both"><line stroke="#ef4444" stroke-width="1.5" x1="15" x2="15" y1="68" y2="80"></line></g>
@@ -2084,7 +2146,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bull rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Three Inside Up</span><span class="bd bd-bull">📈 Confirmed Rev</span></div>
+<div class="pc-head"><span class="pc-name">Three Inside Up</span><span class="bd bd-bull"><i class="ph ph-trend-up"></i> Confirmed Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#ef4444" stroke-width="1.5" x1="18" x2="18" y1="7" y2="18"></line><line stroke="#ef4444" stroke-width="1.5" x1="18" x2="18" y1="86" y2="98"></line></g>
 <rect data-ca="" fill="#ef4444" height="68" rx="2" style="animation:caGrowDown .5s .2s both" width="24" x="6" y="18"></rect>
@@ -2101,7 +2163,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Three Inside Down</span><span class="bd bd-bear">📉 Confirmed Rev</span></div>
+<div class="pc-head"><span class="pc-name">Three Inside Down</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Confirmed Rev</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="18" x2="18" y1="7" y2="18"></line><line stroke="#00d4aa" stroke-width="1.5" x1="18" x2="18" y1="86" y2="98"></line></g>
 <rect data-ca="" fill="#00d4aa" height="68" rx="2" style="animation:caGrowUp .5s .2s both" width="24" x="6" y="18"></rect>
@@ -2120,7 +2182,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="bear rev multi" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Abandoned Baby Bear</span><span class="bd bd-bear">📉 Rare &amp; အအားကောင်းဆုံး။</span></div>
+<div class="pc-head"><span class="pc-name">Abandoned Baby Bear</span><span class="bd bd-bear"><i class="ph ph-trend-down"></i> Rare &amp; အအားကောင်းဆုံး။</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 115 108" width="115">
 <g data-ca="" style="animation:caFadeIn .3s .1s both"><line stroke="#00d4aa" stroke-width="1.5" x1="19" x2="19" y1="28" y2="38"></line></g>
 <rect data-ca="" fill="#00d4aa" height="52" rx="2" style="animation:caGrowUp .5s .2s both" width="28" x="5" y="38"></rect>
@@ -2138,7 +2200,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="pc" data-c="neut single" onclick="tp(this)">
-<div class="pc-head"><span class="pc-name">Doji — Context Rules</span><span class="bd bd-neut">⚠️ Context Only</span></div>
+<div class="pc-head"><span class="pc-name">Doji — Context Rules</span><span class="bd bd-neut"><i class="ph ph-warning"></i> Context Only</span></div>
 <div class="pc-anim-wrap"><svg class="pc-anim-svg" height="108" viewbox="0 0 125 108" width="125">
 <g data-ca="" style="animation:caFadeIn .4s .1s both">
 <line stroke="#f59e0b" stroke-width="1.8" x1="22" x2="22" y1="8" y2="50"></line>
@@ -2165,7 +2227,7 @@ body.light .g-ex{color:#718096;}
 </div><!-- /pgrid -->
 <!-- RELIABILITY TABLE -->
 <div class="card" style="margin-top:.5rem">
-<div class="card-h">📊 Pattern Reliability Quick Reference</div>
+<div class="card-h"><i class="ph ph-chart-bar"></i> Pattern Reliability Quick Reference</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>Pattern</th><th>Candles</th><th>Type</th><th>Reliability</th><th>Best Context</th><th>Volume Req</th></tr>
@@ -2188,11 +2250,11 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- ─── ADVANCED PRICE ACTION CHART PATTERNS ─── -->
 <div class="card" style="margin-top:1.5rem;border-color:rgba(0,212,170,.25)">
-<div class="card-h">📐 Advanced Price Action — Chart Formation Patterns</div>
+<div class="card-h"><i class="ph ph-ruler"></i> Advanced Price Action — Chart Formation Patterns</div>
 <p style="color:var(--muted3);font-size:.83rem;margin-bottom:1.5rem;line-height:1.8">Multi-Candle မှ Multi-Week ထိ ဖြစ်ပေါ်သော Formation Patterns — Traditional Technical Analysis ၏ အဓိက Patterns အားလုံး။</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin-bottom:1rem">
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">📉 Head &amp; Shoulders (H&amp;S)</strong> — <span class="bd bd-bear">Bearish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-trend-down"></i> Head &amp; Shoulders (H&amp;S)</strong> — <span class="bd bd-bear">Bearish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:280px;display:block;margin:0 auto" viewbox="0 0 280 120" width="100%">
 <polyline fill="none" points="10,100 50,70 70,80 110,30 150,80 180,60 220,80 260,100" stroke="var(--muted)" stroke-width="1.5"></polyline>
@@ -2212,7 +2274,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 83% • Timeframe: Daily/Weekly အကောင်းဆုံး။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">📈 Inverse H&amp;S (iH&amp;S)</strong> — <span class="bd bd-bull">Bullish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-trend-up"></i> Inverse H&amp;S (iH&amp;S)</strong> — <span class="bd bd-bull">Bullish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:280px;display:block;margin:0 auto" viewbox="0 0 280 120" width="100%">
 <polyline fill="none" points="10,20 50,50 70,40 110,90 150,40 180,60 220,40 260,20" stroke="var(--muted)" stroke-width="1.5"></polyline>
@@ -2232,7 +2294,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 85% • Crypto တွင် အဖြစ်များ။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong style="font-size:.95rem">🔷 Double Top / Double Bottom</strong> — <span class="bd bd-neut">Reversal Pattern</span>
+<strong style="font-size:.95rem"><i class="ph ph-diamond"></i> Double Top / Double Bottom</strong> — <span class="bd bd-neut">Reversal Pattern</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:280px;display:block;margin:0 auto" viewbox="0 0 280 120" width="100%">
 <polyline fill="none" points="10,100 40,30 70,60 100,30 140,80" stroke="var(--bear)" stroke-width="1.5"></polyline>
@@ -2251,7 +2313,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:1rem">
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">📐 Ascending Triangle</strong> — <span class="bd bd-bull">Bullish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-ruler"></i> Ascending Triangle</strong> — <span class="bd bd-bull">Bullish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:240px;display:block;margin:0 auto" viewbox="0 0 240 100" width="100%">
 <line stroke="var(--gold)" stroke-dasharray="5,3" stroke-width="1.5" x1="10" x2="230" y1="30" y2="30"></line>
@@ -2266,7 +2328,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 72% • Volume Spike မဖြစ်မနေ။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">📐 Descending Triangle</strong> — <span class="bd bd-bear">Bearish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-ruler"></i> Descending Triangle</strong> — <span class="bd bd-bear">Bearish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:240px;display:block;margin:0 auto" viewbox="0 0 240 100" width="100%">
 <line stroke="var(--gold)" stroke-dasharray="5,3" stroke-width="1.5" x1="10" x2="230" y1="75" y2="75"></line>
@@ -2281,7 +2343,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 70% • Fake Breakout ဆင်ခြင်။</em>
 </div>
 <div class="ib purple-b" style="margin:0">
-<strong style="font-size:.95rem">📐 Symmetrical Triangle</strong> — <span class="bd bd-neut">⚠️ Direction Pending</span>
+<strong style="font-size:.95rem"><i class="ph ph-ruler"></i> Symmetrical Triangle</strong> — <span class="bd bd-neut"><i class="ph ph-warning"></i> Direction Pending</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:240px;display:block;margin:0 auto" viewbox="0 0 240 100" width="100%">
 <polyline fill="none" points="10,15 50,32 90,22 130,38 170,28 200,40" stroke="var(--bear)" stroke-dasharray="4,2" stroke-width="1"></polyline>
@@ -2297,7 +2359,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:1rem">
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">🔺 Rising Wedge</strong> — <span class="bd bd-bear">Bearish Signal</span>
+<strong style="font-size:.95rem"><i class="ph ph-triangle"></i> Rising Wedge</strong> — <span class="bd bd-bear">Bearish Signal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <polygon fill="rgba(239,68,68,.07)" points="10,90 210,15 210,42 10,100"></polygon>
@@ -2316,7 +2378,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 81% Bearish • Weekly Chart တွင် Stronger။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">🔻 Falling Wedge</strong> — <span class="bd bd-bull">Bullish Signal</span>
+<strong style="font-size:.95rem"><i class="ph ph-triangle"></i> Falling Wedge</strong> — <span class="bd bd-bull">Bullish Signal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <polygon fill="rgba(0,212,170,.07)" points="10,15 210,55 210,68 10,100"></polygon>
@@ -2335,7 +2397,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 83% Bullish • Crypto Downtrend ၌ အဖြစ်များ။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong style="font-size:.95rem">🚩 Bull Flag &amp; Bear Flag</strong> — <span class="bd bd-neut">⚡ High Win% Cont.</span>
+<strong style="font-size:.95rem"><i class="ph ph-flag"></i> Bull Flag &amp; Bear Flag</strong> — <span class="bd bd-neut"><i class="ph ph-lightning"></i> High Win% Cont.</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <!-- Bull Flag -->
@@ -2380,7 +2442,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 65% • Weekly/Monthly TF • BTC 2020-2021 Classic Example</em>
 </div>
 <div class="ib purple-b" style="margin:0">
-<strong style="font-size:.95rem">📏 Price Channel Trading</strong> — <span class="bd bd-neut">⚠️ Range Cont.</span>
+<strong style="font-size:.95rem"><i class="ph ph-ruler"></i> Price Channel Trading</strong> — <span class="bd bd-neut"><i class="ph ph-warning"></i> Range Cont.</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <!-- Ascending Channel -->
@@ -2404,7 +2466,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Note: Mid-Channel Line = 50% Support/Resistance Level</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong style="font-size:.95rem">📦 Rectangle / Range Pattern</strong> — <span class="bd bd-neut">⚠️ Breakout Pending</span>
+<strong style="font-size:.95rem"><i class="ph ph-package"></i> Rectangle / Range Pattern</strong> — <span class="bd bd-neut"><i class="ph ph-warning"></i> Breakout Pending</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <rect fill="rgba(245,158,11,.06)" height="55" stroke="none" width="200" x="10" y="28"></rect>
@@ -2430,10 +2492,10 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- TRIPLE PATTERNS -->
 <div class="card" style="margin-top:1.5rem">
-<div class="card-h">🔱 Triple Top &amp; Triple Bottom — ရှင်းလင်းသော Reversal Signals</div>
+<div class="card-h"><i class="ph ph-anchor-simple"></i> Triple Top &amp; Triple Bottom — ရှင်းလင်းသော Reversal Signals</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem">
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">🔺 Triple Top</strong> — <span class="bd bd-bear">Bearish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-triangle"></i> Triple Top</strong> — <span class="bd bd-bear">Bearish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:280px;display:block;margin:0 auto" viewbox="0 0 280 110" width="100%">
 <polyline fill="none" points="10,90 50,25 80,55 120,25 150,55 190,25 230,90" stroke="var(--bear)" stroke-width="2"></polyline>
@@ -2452,7 +2514,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 79% — Double Top ထက် Signal ပိုမိုသေချာ။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">🔻 Triple Bottom</strong> — <span class="bd bd-bull">Bullish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-triangle"></i> Triple Bottom</strong> — <span class="bd bd-bull">Bullish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:280px;display:block;margin:0 auto" viewbox="0 0 280 110" width="100%">
 <polyline fill="none" points="10,20 50,85 80,50 120,85 150,50 190,85 230,20" stroke="var(--bull)" stroke-width="2"></polyline>
@@ -2474,14 +2536,14 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- DIAMOND + ROUNDING PATTERNS -->
 <div class="card" style="margin-top:1rem">
-<div class="card-h">💎 Diamond &amp; Rounding Patterns — ရှားသော်လည်း ခိုင်မာသော Reversals</div>
+<div class="card-h"><i class="ph ph-diamond"></i> Diamond &amp; Rounding Patterns — ရှားသော်လည်း ခိုင်မာသော Reversals</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">💎 Diamond Top</strong> — <span class="bd bd-bear">Bearish Reversal (ရှား)</span>
+<strong style="font-size:.95rem"><i class="ph ph-diamond"></i> Diamond Top</strong> — <span class="bd bd-bear">Bearish Reversal (ရှား)</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:240px;display:block;margin:0 auto" viewbox="0 0 240 110" width="100%">
 <polygon fill="none" points="120,10 200,55 120,100 40,55" stroke="var(--bear)" stroke-dasharray="5,3" stroke-width="1.5"></polygon>
-<text fill="var(--bear)" font-size="16" x="105" y="58">💎</text>
+<text fill="var(--bear)" font-size="16" x="105" y="58"><i class="ph ph-diamond"></i></text>
 <text fill="var(--bear)" font-size="8" x="170" y="80">Breakdown</text>
 <line stroke="var(--bear)" stroke-dasharray="3,2" stroke-width="1.5" x1="200" x2="230" y1="55" y2="80"></line>
 </svg>
@@ -2493,12 +2555,12 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">ရှားသောကြောင့် ပေါ်လာပါက Strong Reversal Signal ဖြစ်တတ်။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">💎 Diamond Bottom</strong> — <span class="bd bd-bull">Bullish Reversal (ရှား)</span>
+<strong style="font-size:.95rem"><i class="ph ph-diamond"></i> Diamond Bottom</strong> — <span class="bd bd-bull">Bullish Reversal (ရှား)</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <!-- Diamond shape at bottom -->
 <polygon fill="rgba(0,212,170,.07)" points="130,95 55,55 130,15 205,55" stroke="var(--bull)" stroke-dasharray="5,3" stroke-width="1.5"></polygon>
-<text fill="var(--bull)" font-size="15" x="105" y="58">💎</text>
+<text fill="var(--bull)" font-size="15" x="105" y="58"><i class="ph ph-diamond"></i></text>
 <!-- Breakout arrow up -->
 <line stroke="var(--bull)" stroke-dasharray="4,2" stroke-width="2" x1="205" x2="245" y1="55" y2="20"></line>
 <text fill="var(--bull)" font-size="8" x="215" y="16">↑ Breakout</text>
@@ -2515,7 +2577,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 74% — Monthly Chart တွင် ပိုထင်ရှား။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">🌑 Rounding Bottom (Saucer)</strong> — <span class="bd bd-bull">Bullish Reversal (နှေးကွေး)</span>
+<strong style="font-size:.95rem"><i class="ph ph-circle"></i> Rounding Bottom (Saucer)</strong> — <span class="bd bd-bull">Bullish Reversal (နှေးကွေး)</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <path d="M 15,20 Q 130,90 245,20" fill="none" stroke="var(--bull)" stroke-width="2"></path>
@@ -2531,7 +2593,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 68% — Weekly+ Chart Only</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">🌕 Rounding Top (Dome)</strong> — <span class="bd bd-bear">Bearish Reversal (နှေးကွေး)</span>
+<strong style="font-size:.95rem"><i class="ph ph-circle"></i> Rounding Top (Dome)</strong> — <span class="bd bd-bear">Bearish Reversal (နှေးကွေး)</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <path d="M 15,80 Q 130,5 245,80" fill="rgba(239,68,68,.07)" stroke="var(--bear)" stroke-width="2"></path>
@@ -2552,10 +2614,10 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- BROADENING + ADVANCED PATTERNS -->
 <div class="card" style="margin-top:1rem">
-<div class="card-h">📐 Broadening Patterns &amp; Advanced Continuations</div>
+<div class="card-h"><i class="ph ph-ruler"></i> Broadening Patterns &amp; Advanced Continuations</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
 <div class="ib purple-b" style="margin:0">
-<strong style="font-size:.95rem">📣 Broadening Triangle (Megaphone)</strong> — <span class="bd bd-neut">Volatility Warning</span>
+<strong style="font-size:.95rem"><i class="ph ph-megaphone"></i> Broadening Triangle (Megaphone)</strong> — <span class="bd bd-neut">Volatility Warning</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:240px;display:block;margin:0 auto" viewbox="0 0 240 100" width="100%">
 <polyline fill="none" points="10,50 50,40 90,25 130,10 170,0" stroke="var(--bear)" stroke-dasharray="4,2" stroke-width="1.5"></polyline>
@@ -2570,7 +2632,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Crypto Bear Market Volatility ကာလ — BTC High Uncertainty ၌ အဖြစ်များ။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">📈 Ascending Broadening Wedge</strong> — <span class="bd bd-bear">Bearish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-trend-up"></i> Ascending Broadening Wedge</strong> — <span class="bd bd-bear">Bearish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <polyline fill="none" points="10,90 60,70 110,50 160,28 210,8" stroke="var(--bear)" stroke-width="1.8"></polyline>
@@ -2588,7 +2650,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Rising Wedge ၏ Aggressive Version — ပိုသတိထားရ။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">📉 Descending Broadening Wedge</strong> — <span class="bd bd-bull">Bullish Reversal</span>
+<strong style="font-size:.95rem"><i class="ph ph-trend-down"></i> Descending Broadening Wedge</strong> — <span class="bd bd-bull">Bullish Reversal</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <polyline fill="none" points="10,18 60,30 110,45 160,62 210,80" stroke="var(--bull)" stroke-width="1.8"></polyline>
@@ -2606,7 +2668,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Bear Market Bottom Signal — Falling Wedge ထက် Aggressive။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong style="font-size:.95rem">📏 Measured Move Up / Down</strong> — <span class="bd bd-neut">Target Projection Tool</span>
+<strong style="font-size:.95rem"><i class="ph ph-ruler"></i> Measured Move Up / Down</strong> — <span class="bd bd-neut">Target Projection Tool</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 110" width="100%">
 <!-- Measured Move Up (left) -->
@@ -2637,7 +2699,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Reliability: 70% — ABC Correction ပုံစံနှင့် ဆက်နွယ်။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">🏄 Ascending Scallop</strong> — <span class="bd bd-bull">Bullish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-person-simple-bike"></i> Ascending Scallop</strong> — <span class="bd bd-bull">Bullish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <!-- Scallop 1 -->
@@ -2662,7 +2724,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Crypto Bull Market Uptrend ၌ အဖြစ်များ။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">🏄 Descending Scallop</strong> — <span class="bd bd-bear">Bearish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-person-simple-bike"></i> Descending Scallop</strong> — <span class="bd bd-bear">Bearish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <!-- Scallop 1 -->
@@ -2686,7 +2748,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Crypto Bear Market Downtrend ၌ အဖြစ်များ။</em>
 </div>
 <div class="ib bull-b" style="margin:0">
-<strong style="font-size:.95rem">🏔 3 Rising Valleys</strong> — <span class="bd bd-bull">Bullish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-mountain"></i> 3 Rising Valleys</strong> — <span class="bd bd-bull">Bullish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <polyline fill="none" points="10,25 35,75 65,20 90,60 120,15 145,48 175,10 210,10" stroke="var(--bull)" stroke-width="1.8"></polyline>
@@ -2710,7 +2772,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Higher Lows Series = Institutional Accumulation ပြ။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong style="font-size:.95rem">📉 3 Descending Peaks</strong> — <span class="bd bd-bear">Bearish Continuation</span>
+<strong style="font-size:.95rem"><i class="ph ph-trend-down"></i> 3 Descending Peaks</strong> — <span class="bd bd-bear">Bearish Continuation</span>
 <div style="margin:.75rem 0">
 <svg style="max-width:260px;display:block;margin:0 auto" viewbox="0 0 260 100" width="100%">
 <polyline fill="none" points="10,75 35,25 65,80 90,40 120,85 145,52 175,90 210,90" stroke="var(--bear)" stroke-width="1.8"></polyline>
@@ -2737,7 +2799,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- VOLUME PATTERNS -->
 <div class="card" style="margin-top:1.5rem">
-<div class="card-h">📊 Volume-Based Pattern Analysis — ဈေးကွက်စစ်မှန်မှု စစ်ဆေးနည်း</div>
+<div class="card-h"><i class="ph ph-chart-bar"></i> Volume-Based Pattern Analysis — ဈေးကွက်စစ်မှန်မှု စစ်ဆေးနည်း</div>
 <div class="g2">
 <div>
 <div class="ib bull-b" style="margin:0 0 .75rem">
@@ -2754,7 +2816,7 @@ body.light .g-ex{color:#718096;}
           OBV ကျ + Price Sideways → Distribution (Smart Money ထွက်နေ။)<br/>
           OBV Divergence + Reversal Pattern → အအားကောင်းဆုံး Signal။<br/>
           OBV New High + Price New High → Trend Healthy ✅<br/>
-          OBV Lower High + Price Higher High → Hidden Bearish Divergence ⚠️
+          OBV Lower High + Price Higher High → Hidden Bearish Divergence <i class="ph ph-warning"></i>
         </div>
 </div>
 <div>
@@ -2780,7 +2842,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <!-- PATTERN COMBINATION TABLE -->
 <div class="card" style="margin-top:1.5rem">
-<div class="card-h">🔗 Pattern Combination — Confluence ဖြင့် Win Rate မြင့်တင်နည်း</div>
+<div class="card-h"><i class="ph ph-link"></i> Pattern Combination — Confluence ဖြင့် Win Rate မြင့်တင်နည်း</div>
 <div class="tbl-wrap">
 <table class="tbl">
 <tr><th>Pattern 1</th><th>Pattern 2</th><th>Indicator</th><th>Win Rate Est.</th><th>Action</th></tr>
@@ -2795,7 +2857,7 @@ body.light .g-ex{color:#718096;}
 </table>
 </div>
 <div class="ib gold-b" style="margin-top:1rem;margin-bottom:0">
-<strong>🎯 Master Rule — Confluence = Edge</strong><br/>
+<strong><i class="ph ph-crosshair-simple"></i> Master Rule — Confluence = Edge</strong><br/>
       Pattern တစ်ခုတည်း = ~65–70% ● Pattern + Indicator = ~75–80% ● Pattern + Indicator + S/R Level = ~80–85% ● Pattern + Indicator + S/R + Volume + HTF Alignment = ~85–90%။<br/>
 <em style="color:var(--muted3)">Pro Traders — Confluence 4+ မဖြစ်မနေ ရမှ Entry ဝင် — Setup Count နည်းပြီး Quality မြင့်။</em>
 </div>
@@ -2838,7 +2900,7 @@ body.light .g-ex{color:#718096;}
 <!-- ═══════════════ INDICATORS ═══════════════ -->
 <section class="sec" id="indicators">
 <div class="pg-hdr">
-<h2>📈 Technical Indicators</h2>
+<h2><i class="ph ph-trend-up"></i> Technical Indicators</h2>
 <p>Indicator တစ်ခုတည်းကို မအားကိုးပါ — Pattern + Level + Indicator ၃ ခု တပြိုင်နက် Confirm မှသာ Entry ဝင်ပါ။</p>
 </div>
 <div class="it-row">
@@ -2897,7 +2959,7 @@ body.light .g-ex{color:#718096;}
 <div><div style="font-size:.8rem;font-weight:600;color:var(--bull);margin-bottom:.15rem">Oversold</div><div style="font-size:.73rem;color:var(--muted2)">ရောင်းအားများလွန်း — တက်နိုင်ချေ မြင့်။</div></div>
 <span class="bd bd-bull">Buy Zone</span>
 </div>
-<div class="ib gold-b" style="margin:0"><strong>⚡ RSI Divergence (Advanced)</strong><br/>Bullish Div: ဈေး Lower Low + RSI Higher Low → Buyer တိတ်တဆိပ် ကြွင်း။<br/>Bearish Div: ဈေး Higher High + RSI Lower High → Seller တိတ်တဆိပ် ဝင်။</div>
+<div class="ib gold-b" style="margin:0"><strong><i class="ph ph-lightning"></i> RSI Divergence (Advanced)</strong><br/>Bullish Div: ဈေး Lower Low + RSI Higher Low → Buyer တိတ်တဆိပ် ကြွင်း။<br/>Bearish Div: ဈေး Higher High + RSI Lower High → Seller တိတ်တဆိပ် ဝင်။</div>
 </div>
 </div>
 </div>
@@ -2913,11 +2975,11 @@ body.light .g-ex{color:#718096;}
             Signal Line <span>= EMA(9) of MACD Line</span><br/>
             Histogram <span>= MACD Line − Signal Line</span>
 </div>
-<div class="ib" style="margin-top:.75rem">🔵 <strong>MACD Line</strong> — Fast (မြန်)<br/>🟠 <strong>Signal Line</strong> — Slow, smoothed<br/>📊 <strong>Histogram</strong> — Bar Chart, ၂ ကြောင်း ကွာဟချက်။</div>
+<div class="ib" style="margin-top:.75rem"><i class="ph ph-circle"></i> <strong>MACD Line</strong> — Fast (မြန်)<br/><i class="ph ph-circle"></i> <strong>Signal Line</strong> — Slow, smoothed<br/><i class="ph ph-chart-bar"></i> <strong>Histogram</strong> — Bar Chart, ၂ ကြောင်း ကွာဟချက်။</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:.75rem">
-<div class="sig-box bull"><h4 style="color:var(--bull)">🟢 Bullish Crossover — BUY Signal</h4><p>MACD Line သည် Signal Line ကို။ <strong>အောက်မှ ဖြတ်တက်</strong> — Zero Line အောက်တွင် ဖြစ်ပါက ပိုခိုင်မာ။</p></div>
-<div class="sig-box bear"><h4 style="color:var(--bear)">🔴 Bearish Crossover — SELL Signal</h4><p>MACD Line သည် Signal Line ကို။ <strong>အပေါ်မှ ဖြတ်ဆင်း</strong> — Zero Line အပေါ်တွင် ဖြစ်ပါက ပိုခိုင်မာ။</p></div>
+<div class="sig-box bull"><h4 style="color:var(--bull)"><i class="ph ph-circle"></i> Bullish Crossover — BUY Signal</h4><p>MACD Line သည် Signal Line ကို။ <strong>အောက်မှ ဖြတ်တက်</strong> — Zero Line အောက်တွင် ဖြစ်ပါက ပိုခိုင်မာ။</p></div>
+<div class="sig-box bear"><h4 style="color:var(--bear)"><i class="ph ph-circle"></i> Bearish Crossover — SELL Signal</h4><p>MACD Line သည် Signal Line ကို။ <strong>အပေါ်မှ ဖြတ်ဆင်း</strong> — Zero Line အပေါ်တွင် ဖြစ်ပါက ပိုခိုင်မာ။</p></div>
 <div class="ib gold-b" style="margin:0"><strong>Histogram Reading:</strong> Histogram ကြီးလာ = Momentum ကြီးလာ / သေးလာ = Crossover နီးပြီ။</div>
 </div>
 </div>
@@ -2932,8 +2994,8 @@ body.light .g-ex{color:#718096;}
 <div class="ib" style="margin:0"><strong>EMA (Exponential)</strong><br/>နောက်ဆုံး Candle ကို ပိုတန်ဖိုးပေး — မြန်သောကြောင့် Trader ပိုသုံး။</div>
 </div>
 <div class="g2" style="margin-bottom:1rem">
-<div class="ib gold-b" style="margin:0"><strong>⭐ Golden Cross</strong><br/>MA50 က MA200 ကို <strong>အောက်မှ ဖြတ်တက်</strong> → Long-term Bull Signal<br/><em style="font-size:.72rem;color:var(--muted)">BTC ၏ Golden Cross တိုင်း Bull Run ဖြစ်ခဲ့။</em></div>
-<div class="ib bear-b" style="margin:0"><strong>💀 Death Cross</strong><br/>MA50 က MA200 ကို <strong>အပေါ်မှ ဖြတ်ဆင်း</strong> → Long-term Bear Signal<br/><em style="font-size:.72rem;color:var(--muted)">Major sell-off ၏ confirmation။</em></div>
+<div class="ib gold-b" style="margin:0"><strong><i class="ph ph-star"></i> Golden Cross</strong><br/>MA50 က MA200 ကို <strong>အောက်မှ ဖြတ်တက်</strong> → Long-term Bull Signal<br/><em style="font-size:.72rem;color:var(--muted)">BTC ၏ Golden Cross တိုင်း Bull Run ဖြစ်ခဲ့။</em></div>
+<div class="ib bear-b" style="margin:0"><strong><i class="ph ph-skull"></i> Death Cross</strong><br/>MA50 က MA200 ကို <strong>အပေါ်မှ ဖြတ်ဆင်း</strong> → Long-term Bear Signal<br/><em style="font-size:.72rem;color:var(--muted)">Major sell-off ၏ confirmation။</em></div>
 </div>
 <div class="tbl-wrap">
 <table class="tbl">
@@ -2955,16 +3017,16 @@ body.light .g-ex{color:#718096;}
 <strong>σ</strong> = Standard Deviation of Close prices (20 period) — ဈေးကွက် Volatility ကို automatically reflect။
       </div>
 <div class="g3" style="margin-bottom:1rem">
-<div class="ccard"><h4>🔴 BB Squeeze</h4><p>Band ၂ ဖက် ကျဉ်းလာ = Volatility နည်းနေ — ကြီးမားသော Breakout လာမည် (Direction Unknown။)</p><div class="tip">Squeeze ပြီး Expand = Strong directional move — Volume ကိုကြည့်ပြီး Direction ဆုံးဖြတ်။</div></div>
-<div class="ccard"><h4>🌊 Band Walk</h4><p>Strong Trend တွင် ဈေး Upper/Lower Band ကို နှင်ပြီး Walk — Counter-trade မလုပ်ပါနှင့်။</p><div class="tip">Band Walk = Institutional Order Flow — Trend ပြီးမှ Reversal။</div></div>
-<div class="ccard"><h4>📊 %B Indicator</h4><p>ဈေး Band ၂ ဖက်ကြားတွင် ဘာနေရာတွင်ရှိ — %B &gt; 1 = Upper Break · %B &lt; 0 = Lower Break</p><div class="tip">%B ≈ 0.5 = Middle Band — Trend ၌ ဈေး Fair Value။</div></div>
-<div class="ccard"><h4>📉 Lower Band Touch</h4><p>ဈေး Lower Band Touch + Bullish Candle = Buy Signal (Downtrend မဟုတ်ဘဲ Sideways/Uptrend ၌။)</p><div class="tip">Downtrend ၌ Lower Band Ride = Don't Buy။</div></div>
-<div class="ccard"><h4>📈 Upper Band Touch</h4><p>ဈေး Upper Band Touch + Bearish Candle = Sell Signal (Uptrend မဟုတ်ဘဲ Sideways/Downtrend ၌။)</p><div class="tip">Uptrend ၌ Upper Band Ride = Don't Sell။</div></div>
-<div class="ccard"><h4>🔀 Mean Reversion</h4><p>ဈေး Band မှ ဝေးသွားသောအခါ Middle Band (SMA20) ကို ပြန်ဆွဲ — Mean Revert Entry။</p><div class="tip">Range Market ၌ Strong Mean Reversion · Trend ၌ Weak</div></div>
+<div class="ccard"><h4><i class="ph ph-circle"></i> BB Squeeze</h4><p>Band ၂ ဖက် ကျဉ်းလာ = Volatility နည်းနေ — ကြီးမားသော Breakout လာမည် (Direction Unknown။)</p><div class="tip">Squeeze ပြီး Expand = Strong directional move — Volume ကိုကြည့်ပြီး Direction ဆုံးဖြတ်။</div></div>
+<div class="ccard"><h4><i class="ph ph-waves"></i> Band Walk</h4><p>Strong Trend တွင် ဈေး Upper/Lower Band ကို နှင်ပြီး Walk — Counter-trade မလုပ်ပါနှင့်။</p><div class="tip">Band Walk = Institutional Order Flow — Trend ပြီးမှ Reversal။</div></div>
+<div class="ccard"><h4><i class="ph ph-chart-bar"></i> %B Indicator</h4><p>ဈေး Band ၂ ဖက်ကြားတွင် ဘာနေရာတွင်ရှိ — %B &gt; 1 = Upper Break · %B &lt; 0 = Lower Break</p><div class="tip">%B ≈ 0.5 = Middle Band — Trend ၌ ဈေး Fair Value။</div></div>
+<div class="ccard"><h4><i class="ph ph-trend-down"></i> Lower Band Touch</h4><p>ဈေး Lower Band Touch + Bullish Candle = Buy Signal (Downtrend မဟုတ်ဘဲ Sideways/Uptrend ၌။)</p><div class="tip">Downtrend ၌ Lower Band Ride = Don't Buy။</div></div>
+<div class="ccard"><h4><i class="ph ph-trend-up"></i> Upper Band Touch</h4><p>ဈေး Upper Band Touch + Bearish Candle = Sell Signal (Uptrend မဟုတ်ဘဲ Sideways/Downtrend ၌။)</p><div class="tip">Uptrend ၌ Upper Band Ride = Don't Sell။</div></div>
+<div class="ccard"><h4><i class="ph ph-shuffle"></i> Mean Reversion</h4><p>ဈေး Band မှ ဝေးသွားသောအခါ Middle Band (SMA20) ကို ပြန်ဆွဲ — Mean Revert Entry။</p><div class="tip">Range Market ၌ Strong Mean Reversion · Trend ၌ Weak</div></div>
 </div>
 <div class="g2">
 <div class="ib bull-b" style="margin:0">
-<strong>🎯 BB + RSI Combo (High Win%)</strong><br/><br/>
+<strong><i class="ph ph-crosshair-simple"></i> BB + RSI Combo (High Win%)</strong><br/><br/>
 <strong>Buy Setup:</strong> ဈေး Lower Band Touch + RSI &lt; 35 → Bullish Candle = Entry။<br/>
 <strong>Sell Setup:</strong> ဈေး Upper Band Touch + RSI &gt; 65 → Bearish Candle = Short။<br/>
 <strong>SL:</strong> Band ၏ Outside (2% beyond။)<br/>
@@ -2972,7 +3034,7 @@ body.light .g-ex{color:#718096;}
 <em style="color:var(--muted3)">Range Market ၌ Win Rate ~72% · Trend Market ၌ Skip</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong>⚡ Bollinger Bandwidth — Squeeze Measurement</strong><br/><br/>
+<strong><i class="ph ph-lightning"></i> Bollinger Bandwidth — Squeeze Measurement</strong><br/><br/>
           Bandwidth = (Upper − Lower) / Middle × 100<br/>
 <strong>Low Bandwidth (&lt;2%):</strong> Extreme Squeeze — Big Move Coming<br/>
 <strong>High Bandwidth (&gt;8%):</strong> High Volatility — Caution, Possible Exhaustion<br/>
@@ -3010,19 +3072,19 @@ body.light .g-ex{color:#718096;}
 <div class="g2" style="margin-top:1rem">
 <div style="display:flex;flex-direction:column;gap:.75rem">
 <div class="ib bull-b" style="margin:0">
-<strong>🟢 Stochastic Bullish Crossover</strong><br/>
+<strong><i class="ph ph-circle"></i> Stochastic Bullish Crossover</strong><br/>
             %K Line သည် %D Line ကို။ <strong>Oversold Zone (20 အောက်) ၌ အောက်မှဖြတ်တက်။</strong><br/>
             → Buy Signal — Oversold Zone ပြင်ပ Crossover = Weak Signal။<br/>
 <em style="color:var(--muted3)">Confirm: Bullish Candle + Volume Spike ရောပေါင်း။</em>
 </div>
 <div class="ib bear-b" style="margin:0">
-<strong>🔴 Stochastic Bearish Crossover</strong><br/>
+<strong><i class="ph ph-circle"></i> Stochastic Bearish Crossover</strong><br/>
             %K Line သည် %D Line ကို။ <strong>Overbought Zone (80 အပေါ်) ၌ အပေါ်မှဖြတ်ဆင်း။</strong><br/>
             → Sell Signal — Overbought Zone ပြင်ပ Crossover = Weak Signal။<br/>
 <em style="color:var(--muted3)">Confirm: Bearish Candle + Volume ရောပေါင်း။</em>
 </div>
 <div class="ib gold-b" style="margin:0">
-<strong>⚡ Stochastic Divergence</strong><br/>
+<strong><i class="ph ph-lightning"></i> Stochastic Divergence</strong><br/>
             Bullish Div: ဈေး Lower Low + Stoch Higher Low → Reversal Up။<br/>
             Bearish Div: ဈေး Higher High + Stoch Lower High → Reversal Down။<br/>
 <em style="color:var(--muted3)">Divergence သည် RSI Divergence ထက် ပိုမြန်သော Early Warning ဖြစ်သည်။</em>
@@ -3061,10 +3123,10 @@ body.light .g-ex{color:#718096;}
 <div class="ib" style="margin-bottom:1.25rem"><strong>Rule:</strong> Volume မပါသော Price Movement = Fake Signal ဖြစ်နိုင်မြင့်သည် — Volume ကို Candle ၏ ယုံကြည်မှု (Conviction) အဖြစ် ကြည့်ပါ။</div>
 <div class="g2">
 <div style="display:flex;flex-direction:column;gap:.6rem">
-<div class="ib bull-b" style="margin:0"><strong>📈 Price Up + Volume Up</strong><br/>Strong Bull — Buyer Conviction ဖြင့် ဝင်နေ — Trend ဆက်ရန် Signal ခိုင်မာ။</div>
-<div class="ib" style="margin:0"><strong>📈 Price Up + Volume Down</strong><br/>Weak Bull — Buyer ကုန်နေပြီ — Reversal ဖြစ်နိုင် — Caution။</div>
-<div class="ib bear-b" style="margin:0"><strong>📉 Price Down + Volume Up</strong><br/>Strong Bear — Seller Conviction ဖြင့် ဖိချနေ — Trend ဆက်ရန် Confirm။</div>
-<div class="ib" style="margin:0"><strong>📉 Price Down + Volume Down</strong><br/>Weak Sell-off — Seller အားကြီးမနေ — Bounce ဖြစ်နိုင်။</div>
+<div class="ib bull-b" style="margin:0"><strong><i class="ph ph-trend-up"></i> Price Up + Volume Up</strong><br/>Strong Bull — Buyer Conviction ဖြင့် ဝင်နေ — Trend ဆက်ရန် Signal ခိုင်မာ။</div>
+<div class="ib" style="margin:0"><strong><i class="ph ph-trend-up"></i> Price Up + Volume Down</strong><br/>Weak Bull — Buyer ကုန်နေပြီ — Reversal ဖြစ်နိုင် — Caution။</div>
+<div class="ib bear-b" style="margin:0"><strong><i class="ph ph-trend-down"></i> Price Down + Volume Up</strong><br/>Strong Bear — Seller Conviction ဖြင့် ဖိချနေ — Trend ဆက်ရန် Confirm။</div>
+<div class="ib" style="margin:0"><strong><i class="ph ph-trend-down"></i> Price Down + Volume Down</strong><br/>Weak Sell-off — Seller အားကြီးမနေ — Bounce ဖြစ်နိုင်။</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:.6rem">
 <div class="ccard"><h4>Volume Spike</h4><p>Average Volume ထက် 2–3× — Institutional Participant ဝင်ကြောင်း ပြ — Candle Pattern နဲ့ ပေါင်းကြည့်။</p></div>
@@ -3077,33 +3139,33 @@ body.light .g-ex{color:#718096;}
 <!-- Combo -->
 <div class="ic" id="ic-combo">
 <div class="card">
-<div class="card-h">🎯 Multi-Indicator Confluence Strategy</div>
+<div class="card-h"><i class="ph ph-crosshair-simple"></i> Multi-Indicator Confluence Strategy</div>
 <div class="ib" style="margin-bottom:1.25rem">Professional Trader တွေသည် ဘယ်တော့မှ Indicator တစ်ခုတည်း မသုံးဘဲ။ <strong>Confluence</strong> (တပြိုင်နက် Signal) ကို ရှာသည် — Rule of 3: Indicator ၃ ခု တူညီမှသာ Entry။</div>
 <div class="g2">
 <div>
 <div style="background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.18);border-radius:11px;padding:1.1rem;margin-bottom:.75rem">
-<div style="font-weight:700;color:var(--bull);font-size:.88rem;margin-bottom:.75rem">🟢 High Probability BUY Setup</div>
+<div style="font-weight:700;color:var(--bull);font-size:.88rem;margin-bottom:.75rem"><i class="ph ph-circle"></i> High Probability BUY Setup</div>
 <div style="font-size:.78rem;color:var(--muted2);line-height:2.1">
-              ✓ 4H Downtrend ၏ Major Support Level။<br/>
-              ✓ RSI &lt; 35 (Oversold) + Bullish Divergence<br/>
-              ✓ MACD Bullish Crossover ဖြစ်ပြီ။<br/>
-              ✓ Volume Spike + Bullish Engulfing/Hammer<br/>
-              ✓ MA50/MA200 Confluence Zone<br/>
-              ✓ BB Lower Band Rejection
+              <i class="ph ph-check"></i> 4H Downtrend ၏ Major Support Level။<br/>
+              <i class="ph ph-check"></i> RSI &lt; 35 (Oversold) + Bullish Divergence<br/>
+              <i class="ph ph-check"></i> MACD Bullish Crossover ဖြစ်ပြီ။<br/>
+              <i class="ph ph-check"></i> Volume Spike + Bullish Engulfing/Hammer<br/>
+              <i class="ph ph-check"></i> MA50/MA200 Confluence Zone<br/>
+              <i class="ph ph-check"></i> BB Lower Band Rejection
             </div>
 </div>
 <div class="ib gold-b" style="margin:0"><strong>Entry Method:</strong> Signal ၃-၄ ခု တူညီပြီး Candle Close confirm ဖြင့်သာ ဝင်။<br/>SL = Pattern ၏ Low − ATR×1.5  |  TP = Next Resistance။</div>
 </div>
 <div>
 <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.18);border-radius:11px;padding:1.1rem;margin-bottom:.75rem">
-<div style="font-weight:700;color:var(--bear);font-size:.88rem;margin-bottom:.75rem">🔴 High Probability SELL Setup</div>
+<div style="font-weight:700;color:var(--bear);font-size:.88rem;margin-bottom:.75rem"><i class="ph ph-circle"></i> High Probability SELL Setup</div>
 <div style="font-size:.78rem;color:var(--muted2);line-height:2.1">
-              ✓ 4H Uptrend ၏ Major Resistance Level။<br/>
-              ✓ RSI &gt; 70 (Overbought) + Bearish Divergence<br/>
-              ✓ MACD Bearish Crossover ဖြစ်ပြီ။<br/>
-              ✓ Volume Spike + Bearish Engulfing/Shooting Star<br/>
-              ✓ BB Upper Band Rejection<br/>
-              ✓ Death Cross forming (if Daily)
+              <i class="ph ph-check"></i> 4H Uptrend ၏ Major Resistance Level။<br/>
+              <i class="ph ph-check"></i> RSI &gt; 70 (Overbought) + Bearish Divergence<br/>
+              <i class="ph ph-check"></i> MACD Bearish Crossover ဖြစ်ပြီ။<br/>
+              <i class="ph ph-check"></i> Volume Spike + Bearish Engulfing/Shooting Star<br/>
+              <i class="ph ph-check"></i> BB Upper Band Rejection<br/>
+              <i class="ph ph-check"></i> Death Cross forming (if Daily)
             </div>
 </div>
 <div class="ib bear-b" style="margin:0"><strong>False Signal ကာကွယ်ရန်:</strong> Higher TF Trend ကို ဆန့်ကျင်သော Trade မဝင်ပါ — Market ၏ ကြီးသော flow နဲ့ အမြဲတမ်း အတူလိုက်ပါ။</div>
@@ -3115,42 +3177,42 @@ body.light .g-ex{color:#718096;}
 <!-- ═══════════════ TRADE SETUPS ═══════════════ -->
 <section class="sec" id="setups">
 <div class="pg-hdr">
-<h2>🎯 Real Trade Setup Walkthroughs</h2>
+<h2><i class="ph ph-crosshair-simple"></i> Real Trade Setup Walkthroughs</h2>
 <p>Theory မဟုတ်ဘဲ — Crypto ဈေးကွက်တွင် ဖြစ်ပေါ်ခဲ့သော Real-world Setups · Entry · Stop Loss · Take Profit · Result အထိ Step-by-Step။</p>
 </div>
 <!-- FILTER -->
 <div class="pf-row" style="margin-bottom:1.5rem">
-<button class="pf on" onclick="filterSetups(this,'all')">🔵 All</button>
-<button class="pf" onclick="filterSetups(this,'bull')">📈 Bullish</button>
-<button class="pf" onclick="filterSetups(this,'bear')">📉 Bearish</button>
+<button class="pf on" onclick="filterSetups(this,'all')"><i class="ph ph-circle"></i> All</button>
+<button class="pf" onclick="filterSetups(this,'bull')"><i class="ph ph-trend-up"></i> Bullish</button>
+<button class="pf" onclick="filterSetups(this,'bear')"><i class="ph ph-trend-down"></i> Bearish</button>
 <button class="pf" onclick="filterSetups(this,'btc')">₿ BTC</button>
 <button class="pf" onclick="filterSetups(this,'eth')">Ξ ETH</button>
-<button class="pf" onclick="filterSetups(this,'swing')">📅 Swing</button>
-<button class="pf" onclick="filterSetups(this,'scalp')">⚡ Scalp</button>
+<button class="pf" onclick="filterSetups(this,'swing')"><i class="ph ph-calendar"></i> Swing</button>
+<button class="pf" onclick="filterSetups(this,'scalp')"><i class="ph ph-lightning"></i> Scalp</button>
 </div>
 <div id="setupsGrid">
 <!-- SETUP 1 -->
 <div class="wt-card" data-s="bull btc swing">
 <div class="wt-header">
 <div>
-<div class="wt-title">📈 BTC Inverse H&amp;S + Falling Wedge Breakout</div>
+<div class="wt-title"><i class="ph ph-trend-up"></i> BTC Inverse H&amp;S + Falling Wedge Breakout</div>
 <div style="font-size:.75rem;color:var(--muted2);margin-top:.2rem">Timeframe: Daily · Style: Swing Trade · Duration: ~3 weeks</div>
 </div>
 <div class="wt-badges">
-<span class="bd bd-bull">📈 Bullish</span>
+<span class="bd bd-bull"><i class="ph ph-trend-up"></i> Bullish</span>
 <span class="bd" style="background:rgba(0,212,170,.1);color:var(--accent);border:1px solid rgba(0,212,170,.2)">₿ BTC</span>
-<span class="bd bd-neut">📅 Swing</span>
+<span class="bd bd-neut"><i class="ph ph-calendar"></i> Swing</span>
 </div>
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
 <div style="font-size:.78rem;font-weight:600;color:var(--muted3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px">Setup Conditions</div>
 <div style="display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--muted3)">
-<div>📊 <strong>Pattern:</strong> Daily Chart ၌ Inverse H&amp;S ဖြစ်ပေါ်နေ + Falling Wedge တပြိုင်နက်။</div>
-<div>📈 <strong>Higher TF:</strong> Weekly Trend = Neutral-to-Bullish, MA200 ထက်အပေါ်။</div>
-<div>📉 <strong>RSI:</strong> Daily RSI 38 (မဝင်ခင်) + Bullish Divergence ဖြစ်နေ။</div>
-<div>📊 <strong>Volume:</strong> Head ၌ Volume Climax ဖြစ်ပြီး ကျ — Capitulation Signal။</div>
-<div>💰 <strong>Neckline:</strong> $42,500 — Previous Support ဟောင်း။</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Pattern:</strong> Daily Chart ၌ Inverse H&amp;S ဖြစ်ပေါ်နေ + Falling Wedge တပြိုင်နက်။</div>
+<div><i class="ph ph-trend-up"></i> <strong>Higher TF:</strong> Weekly Trend = Neutral-to-Bullish, MA200 ထက်အပေါ်။</div>
+<div><i class="ph ph-trend-down"></i> <strong>RSI:</strong> Daily RSI 38 (မဝင်ခင်) + Bullish Divergence ဖြစ်နေ။</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Volume:</strong> Head ၌ Volume Climax ဖြစ်ပြီး ကျ — Capitulation Signal။</div>
+<div><i class="ph ph-currency-dollar"></i> <strong>Neckline:</strong> $42,500 — Previous Support ဟောင်း။</div>
 </div>
 </div>
 <div>
@@ -3161,7 +3223,7 @@ body.light .g-ex{color:#718096;}
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">RSI Bullish Divergence</span><span style="color:var(--bull)">+1</span></div>
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">Volume Climax at Head</span><span style="color:var(--bull)">+1</span></div>
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">Neckline = Key S/R</span><span style="color:var(--bull)">+1</span></div>
-<div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;border-top:1px solid var(--border);padding-top:.3rem"><span>Confluence Total</span><span style="color:var(--bull)">7/10 ⭐</span></div>
+<div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;border-top:1px solid var(--border);padding-top:.3rem"><span>Confluence Total</span><span style="color:var(--bull)">7/10 <i class="ph ph-star"></i></span></div>
 </div>
 </div>
 </div>
@@ -3180,39 +3242,39 @@ body.light .g-ex{color:#718096;}
 <div class="wt-stat"><div class="wt-stat-l">SL Distance</div><div class="wt-stat-v" style="color:var(--muted2)">5.4%</div></div>
 </div>
 <div class="ib gold-b" style="margin-top:.85rem;margin-bottom:0;font-size:.78rem">
-<strong>💡 Key Lesson:</strong> Pattern ၂ ခု (iH&amp;S + Falling Wedge) တပြိုင်နက် ဖြစ်ပေါ်ခြင်းသည် Confluence မြင့်မားသည် — ဒါပေမဲ့ Neckline Candle Close ကိုသာ Entry trigger အဖြစ် သုံး၊ Wick Break ကို Entry Trigger အဖြစ် မသုံးပါနှင့်။
+<strong><i class="ph ph-lightbulb"></i> Key Lesson:</strong> Pattern ၂ ခု (iH&amp;S + Falling Wedge) တပြိုင်နက် ဖြစ်ပေါ်ခြင်းသည် Confluence မြင့်မားသည် — ဒါပေမဲ့ Neckline Candle Close ကိုသာ Entry trigger အဖြစ် သုံး၊ Wick Break ကို Entry Trigger အဖြစ် မသုံးပါနှင့်။
     </div>
 </div>
 <!-- SETUP 2 -->
 <div class="wt-card bear" data-s="bear eth swing">
 <div class="wt-header">
 <div>
-<div class="wt-title">📉 ETH Head &amp; Shoulders + Rising Wedge Breakdown</div>
+<div class="wt-title"><i class="ph ph-trend-down"></i> ETH Head &amp; Shoulders + Rising Wedge Breakdown</div>
 <div style="font-size:.75rem;color:var(--muted2);margin-top:.2rem">Timeframe: 4H · Style: Swing Trade · Duration: ~1 week</div>
 </div>
 <div class="wt-badges">
-<span class="bd bd-bear">📉 Bearish</span>
+<span class="bd bd-bear"><i class="ph ph-trend-down"></i> Bearish</span>
 <span class="bd" style="background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.2)">Ξ ETH</span>
-<span class="bd bd-neut">📅 Swing</span>
+<span class="bd bd-neut"><i class="ph ph-calendar"></i> Swing</span>
 </div>
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
 <div style="font-size:.78rem;font-weight:600;color:var(--muted3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px">Setup Conditions</div>
 <div style="display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--muted3)">
-<div>📊 <strong>Pattern:</strong> 4H Head &amp; Shoulders ပြည့်စုံ + Rising Wedge (Head ဒေါင်ထိပ်။)<br/></div>
-<div>📉 <strong>Higher TF:</strong> Daily Downtrend — MA50  အောက်တွင် Price။</div>
-<div>📈 <strong>RSI:</strong> 4H RSI 68 (Overbought နီး) + Bearish Divergence။</div>
-<div>📊 <strong>Volume:</strong> Right Shoulder ဖြစ်ကာ Volume ကျနေ — Weak Rally။</div>
-<div>💰 <strong>Neckline:</strong> $2,850 — Key Support</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Pattern:</strong> 4H Head &amp; Shoulders ပြည့်စုံ + Rising Wedge (Head ဒေါင်ထိပ်။)<br/></div>
+<div><i class="ph ph-trend-down"></i> <strong>Higher TF:</strong> Daily Downtrend — MA50  အောက်တွင် Price။</div>
+<div><i class="ph ph-trend-up"></i> <strong>RSI:</strong> 4H RSI 68 (Overbought နီး) + Bearish Divergence။</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Volume:</strong> Right Shoulder ဖြစ်ကာ Volume ကျနေ — Weak Rally။</div>
+<div><i class="ph ph-currency-dollar"></i> <strong>Neckline:</strong> $2,850 — Key Support</div>
 </div>
 </div>
 <div>
 <div style="font-size:.78rem;font-weight:600;color:var(--muted3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px">Red Flags Checklist</div>
 <div style="display:flex;flex-direction:column;gap:.3rem">
-<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)">⚠️</span><span>Right Shoulder = Left Shoulder ထက် နိမ့် (Weakness။)</span></div>
-<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)">⚠️</span><span>Funding Rate Positive (Long များနေ = Squeeze Risk Down။)</span></div>
-<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)">⚠️</span><span>BTC Dominance တက်နေ (Altcoin ဖိအားများ။)</span></div>
+<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)"><i class="ph ph-warning"></i></span><span>Right Shoulder = Left Shoulder ထက် နိမ့် (Weakness။)</span></div>
+<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)"><i class="ph ph-warning"></i></span><span>Funding Rate Positive (Long များနေ = Squeeze Risk Down။)</span></div>
+<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)"><i class="ph ph-warning"></i></span><span>BTC Dominance တက်နေ (Altcoin ဖိအားများ။)</span></div>
 <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bull)">✅</span><span>Daily Trend Bearish Aligned</span></div>
 <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bull)">✅</span><span>Volume Divergence Confirmed</span></div>
 </div>
@@ -3233,32 +3295,32 @@ body.light .g-ex{color:#718096;}
 <div class="wt-stat"><div class="wt-stat-l">SL Distance</div><div class="wt-stat-v" style="color:var(--muted2)">9.9%</div></div>
 </div>
 <div class="ib bear-b" style="margin-top:.85rem;margin-bottom:0;font-size:.78rem">
-<strong>💡 Key Lesson:</strong> Short Trade ၌ SL သည် Long ထက် ကျယ်ရတတ် (Crypto Short Squeeze Risk) — Position Size ကို Adjust ပြီး Risk ကိုသာ Fixed ထားပါ — Pattern ကောင်းသော်လည်း BTC Dominance ကျလာပါက Setup ကို Reassess ပြုလုပ်ပါ။
+<strong><i class="ph ph-lightbulb"></i> Key Lesson:</strong> Short Trade ၌ SL သည် Long ထက် ကျယ်ရတတ် (Crypto Short Squeeze Risk) — Position Size ကို Adjust ပြီး Risk ကိုသာ Fixed ထားပါ — Pattern ကောင်းသော်လည်း BTC Dominance ကျလာပါက Setup ကို Reassess ပြုလုပ်ပါ။
     </div>
 </div>
 <!-- SETUP 3 -->
 <div class="wt-card gold" data-s="bull btc scalp">
 <div class="wt-header">
 <div>
-<div class="wt-title">⚡ BTC Bull Flag — Intraday Scalp Setup</div>
+<div class="wt-title"><i class="ph ph-lightning"></i> BTC Bull Flag — Intraday Scalp Setup</div>
 <div style="font-size:.75rem;color:var(--muted2);margin-top:.2rem">Timeframe: 15m + 1H · Style: Scalp · Duration: 2–4 hours</div>
 </div>
 <div class="wt-badges">
-<span class="bd bd-bull">📈 Bullish</span>
+<span class="bd bd-bull"><i class="ph ph-trend-up"></i> Bullish</span>
 <span class="bd" style="background:rgba(0,212,170,.1);color:var(--accent);border:1px solid rgba(0,212,170,.2)">₿ BTC</span>
-<span class="bd" style="background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)">⚡ Scalp</span>
+<span class="bd" style="background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)"><i class="ph ph-lightning"></i> Scalp</span>
 </div>
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
 <div style="font-size:.78rem;font-weight:600;color:var(--muted3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px">Setup Conditions</div>
 <div style="display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--muted3)">
-<div>📊 <strong>Pattern:</strong> 1H Uptrend ၌ Bull Flag (5 candles, 3% Retracement။)</div>
-<div>📈 <strong>Higher TF:</strong> 4H Bullish — Above MA50 — Trend Day</div>
-<div>📈 <strong>RSI:</strong> 1H RSI 55 (Flag ကာလ) — Room to Run။</div>
-<div>📊 <strong>Volume:</strong> Pole High Volume → Flag Low Volume (Healthy)</div>
-<div>🕐 <strong>Timing:</strong> NY Open Session (13:30–16:00 UTC) ၌ Setup။</div>
-<div>💰 <strong>Entry Trigger:</strong> Flag Upper Channel Break + 15m Candle Close</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Pattern:</strong> 1H Uptrend ၌ Bull Flag (5 candles, 3% Retracement။)</div>
+<div><i class="ph ph-trend-up"></i> <strong>Higher TF:</strong> 4H Bullish — Above MA50 — Trend Day</div>
+<div><i class="ph ph-trend-up"></i> <strong>RSI:</strong> 1H RSI 55 (Flag ကာလ) — Room to Run။</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Volume:</strong> Pole High Volume → Flag Low Volume (Healthy)</div>
+<div><i class="ph ph-clock"></i> <strong>Timing:</strong> NY Open Session (13:30–16:00 UTC) ၌ Setup။</div>
+<div><i class="ph ph-currency-dollar"></i> <strong>Entry Trigger:</strong> Flag Upper Channel Break + 15m Candle Close</div>
 </div>
 </div>
 <div>
@@ -3268,7 +3330,7 @@ body.light .g-ex{color:#718096;}
 <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bull)">✅</span><span>4H Trend = Bullish (HTF Aligned)</span></div>
 <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bull)">✅</span><span>Flag Duration = 5 Candles (Not Too Long)</span></div>
 <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bull)">✅</span><span>Volume Pattern Healthy</span></div>
-<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)">⚠️</span><span>No Major News in Next 2H</span></div>
+<div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem"><span style="color:var(--bear)"><i class="ph ph-warning"></i></span><span>No Major News in Next 2H</span></div>
 </div>
 </div>
 </div>
@@ -3287,32 +3349,32 @@ body.light .g-ex{color:#718096;}
 <div class="wt-stat"><div class="wt-stat-l">SL Distance</div><div class="wt-stat-v" style="color:var(--muted2)">0.7%</div></div>
 </div>
 <div class="ib gold-b" style="margin-top:.85rem;margin-bottom:0;font-size:.78rem">
-<strong>💡 Key Lesson:</strong> Scalp ၌ R:R 1:2 ရနိုင်လျှင် ဝင်ပါ — Pattern ကောင်းသော်လည်း Asia Session (01:00–08:00 UTC) ၌ Bull Flag = False Break ဖြစ်နိုင်မြင့် — NY/London Session ကိုသာ ရွေးပါ။
+<strong><i class="ph ph-lightbulb"></i> Key Lesson:</strong> Scalp ၌ R:R 1:2 ရနိုင်လျှင် ဝင်ပါ — Pattern ကောင်းသော်လည်း Asia Session (01:00–08:00 UTC) ၌ Bull Flag = False Break ဖြစ်နိုင်မြင့် — NY/London Session ကိုသာ ရွေးပါ။
     </div>
 </div>
 <!-- SETUP 4 -->
 <div class="wt-card" data-s="bull eth swing">
 <div class="wt-header">
 <div>
-<div class="wt-title">📈 ETH Double Bottom + RSI Bullish Divergence</div>
+<div class="wt-title"><i class="ph ph-trend-up"></i> ETH Double Bottom + RSI Bullish Divergence</div>
 <div style="font-size:.75rem;color:var(--muted2);margin-top:.2rem">Timeframe: Daily · Style: Swing Trade · Duration: 2–4 weeks</div>
 </div>
 <div class="wt-badges">
-<span class="bd bd-bull">📈 Bullish</span>
+<span class="bd bd-bull"><i class="ph ph-trend-up"></i> Bullish</span>
 <span class="bd" style="background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.2)">Ξ ETH</span>
-<span class="bd bd-neut">📅 Swing</span>
+<span class="bd bd-neut"><i class="ph ph-calendar"></i> Swing</span>
 </div>
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
 <div style="font-size:.78rem;font-weight:600;color:var(--muted3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px">Multi-Confluence Setup</div>
 <div style="display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--muted3)">
-<div>📊 <strong>Pattern:</strong> Double Bottom ၂nd Touch — Equal Lows ($2,180။)</div>
-<div>📉 <strong>RSI:</strong> 1st Bottom RSI 28 · 2nd Bottom RSI 35 = Bullish Divergence ✅</div>
-<div>📊 <strong>Volume:</strong> 2nd Bottom = 1st ထက် Volume နည်း = Seller ကုန်နေပြီ။</div>
-<div>📈 <strong>BB:</strong> 2nd Bottom ၌ Lower Band Touch + %B &lt; 0.1။</div>
-<div>💰 <strong>Support:</strong> $2,180 = Weekly Historical Support Level</div>
-<div>🕐 <strong>Catalyst:</strong> Ethereum Upgrade News = Extra Catalyst</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Pattern:</strong> Double Bottom ၂nd Touch — Equal Lows ($2,180။)</div>
+<div><i class="ph ph-trend-down"></i> <strong>RSI:</strong> 1st Bottom RSI 28 · 2nd Bottom RSI 35 = Bullish Divergence ✅</div>
+<div><i class="ph ph-chart-bar"></i> <strong>Volume:</strong> 2nd Bottom = 1st ထက် Volume နည်း = Seller ကုန်နေပြီ။</div>
+<div><i class="ph ph-trend-up"></i> <strong>BB:</strong> 2nd Bottom ၌ Lower Band Touch + %B &lt; 0.1။</div>
+<div><i class="ph ph-currency-dollar"></i> <strong>Support:</strong> $2,180 = Weekly Historical Support Level</div>
+<div><i class="ph ph-clock"></i> <strong>Catalyst:</strong> Ethereum Upgrade News = Extra Catalyst</div>
 </div>
 </div>
 <div>
@@ -3323,7 +3385,7 @@ body.light .g-ex{color:#718096;}
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">Volume Divergence</span><span style="color:var(--bull)">+1</span></div>
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">BB Lower Band Touch</span><span style="color:var(--bull)">+1</span></div>
 <div style="display:flex;justify-content:space-between;font-size:.78rem"><span style="color:var(--muted2)">Weekly Support Level</span><span style="color:var(--bull)">+2</span></div>
-<div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;border-top:1px solid var(--border);padding-top:.3rem"><span>Confluence Total</span><span style="color:var(--bull)">8/10 ⭐⭐</span></div>
+<div style="display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;border-top:1px solid var(--border);padding-top:.3rem"><span>Confluence Total</span><span style="color:var(--bull)">8/10 <i class="ph ph-star"></i><i class="ph ph-star"></i></span></div>
 </div>
 </div>
 </div>
@@ -3342,13 +3404,13 @@ body.light .g-ex{color:#718096;}
 <div class="wt-stat"><div class="wt-stat-l">SL Distance</div><div class="wt-stat-v" style="color:var(--muted2)">14.6%</div></div>
 </div>
 <div class="ib bull-b" style="margin-top:.85rem;margin-bottom:0;font-size:.78rem">
-<strong>💡 Key Lesson:</strong> Double Bottom ၌ RSI Divergence ပေါင်းစပ်ခြင်းသည် Setup အားကြီးသည် — 14.6% SL ကြီးသောကြောင့် Position Size ကိုသေချာ Adjust ပြုလုပ်ပါ — Portfolio ၏ 2% Risk ထက် မကျော်ပါနှင့်။
+<strong><i class="ph ph-lightbulb"></i> Key Lesson:</strong> Double Bottom ၌ RSI Divergence ပေါင်းစပ်ခြင်းသည် Setup အားကြီးသည် — 14.6% SL ကြီးသောကြောင့် Position Size ကိုသေချာ Adjust ပြုလုပ်ပါ — Portfolio ၏ 2% Risk ထက် မကျော်ပါနှင့်။
     </div>
 </div>
 </div><!-- /setupsGrid -->
 <!-- SETUP PRINCIPLES -->
 <div class="card" style="margin-top:1.5rem">
-<div class="card-h">📋 Universal Trade Setup Rules — Pattern မည်သည်ဖြစ်စေ လိုက်နာရမည်</div>
+<div class="card-h"><i class="ph ph-clipboard-text"></i> Universal Trade Setup Rules — Pattern မည်သည်ဖြစ်စေ လိုက်နာရမည်</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem">
 <div class="ib bull-b" style="margin:0"><strong>Rule #1 — Candle Close Only</strong><br/>Entry trigger = Candle Close သာ — Wick Break, Intrabar Break = Skip · Close ကမ့် Confirmation</div>
 <div class="ib bear-b" style="margin:0"><strong>Rule #2 — SL Before Entry</strong><br/>SL ကို Entry မဝင်ခင် သတ်မှတ်ပြီးမှ Position Size တွက် — SL မသိဘဲ Trade မဝင်ပါနှင့်။</div>
@@ -3362,25 +3424,25 @@ body.light .g-ex{color:#718096;}
 <!-- ═══════════════ BOOKMARKS ═══════════════ -->
 <section class="sec" id="bookmarks">
 <div class="pg-hdr">
-<h2>⭐ သိမ်းထားသော Pattern များ</h2>
-<p>Pattern card ပေါ်ရှိ ⭐ ကိုနှိပ်ပြီး Save လုပ်ထားသော Pattern များကို မြန်မြန်ပြန်ဖတ်ရှုနိုင်။</p>
+<h2><i class="ph ph-star"></i> သိမ်းထားသော Pattern များ</h2>
+<p>Pattern card ပေါ်ရှိ <i class="ph ph-star"></i> ကိုနှိပ်ပြီး Save လုပ်ထားသော Pattern များကို မြန်မြန်ပြန်ဖတ်ရှုနိုင်။</p>
 </div>
 <div id="bookmarksList">
 <div class="card" style="text-align:center;padding:3rem">
-<div style="font-size:2.5rem;margin-bottom:1rem">⭐</div>
-<div style="color:var(--muted2);font-size:.9rem">Chart Patterns Section သို့ သွားပြီး Pattern Card ပေါ်ရှိ ⭐ ကို နှိပ်ပါ။</div>
-<button onclick="go('patterns')" style="margin-top:1.25rem;background:var(--accent);color:#000;border:none;border-radius:9px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit">📊 Pattern များကြည့်မည်</button>
+<div style="font-size:2.5rem;margin-bottom:1rem"><i class="ph ph-star"></i></div>
+<div style="color:var(--muted2);font-size:.9rem">Chart Patterns Section သို့ သွားပြီး Pattern Card ပေါ်ရှိ <i class="ph ph-star"></i> ကို နှိပ်ပါ။</div>
+<button onclick="go('patterns')" style="margin-top:1.25rem;background:var(--accent);color:#000;border:none;border-radius:9px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit"><i class="ph ph-chart-bar"></i> Pattern များကြည့်မည်</button>
 </div>
 </div>
 </section>
 <!-- ═══════════════ RISK ═══════════════ -->
 <section class="sec" id="risk">
 <div class="pg-hdr">
-<h2>🛡️ Risk Management</h2>
+<h2><i class="ph ph-shield"></i> Risk Management</h2>
 <p>Trader ကောင်းတစ်ယောက်ဆိုသည်မှာ Risk ကိုကောင်းကောင်းထိန်းချုပ်နိုင်သူ ဖြစ်သည် — Profitable Strategy ထက် Risk Control ပိုအရေးကြီးသည်။</p>
 </div>
 <div class="card">
-<div class="card-h">⚡ Advanced Position Size Calculator</div>
+<div class="card-h"><i class="ph ph-lightning"></i> Advanced Position Size Calculator</div>
 <div class="coin-row">
 <button class="cb on" id="cb-BTC" onclick="sc(this,'BTC',83000)">₿ BTC</button>
 <button class="cb" id="cb-ETH" onclick="sc(this,'ETH',2200)">Ξ ETH</button>
@@ -3397,26 +3459,26 @@ body.light .g-ex{color:#718096;}
 <input id="customSymbol" maxlength="10" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')confirmCustomCoin()" placeholder="XRP, DOGE, ADA..." style="width:100%;background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:.5rem .75rem;color:var(--text);font-size:.85rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;outline:none" type="text"/>
 </div>
 <div>
-<label style="font-size:.72rem;color:var(--muted2);display:block;margin-bottom:.3rem">💲 Current Price ($)</label>
+<label style="font-size:.72rem;color:var(--muted2);display:block;margin-bottom:.3rem"><i class="ph ph-currency-dollar"></i> Current Price ($)</label>
 <input id="customPrice" min="0" onkeydown="if(event.key==='Enter')confirmCustomCoin()" placeholder="0.00" step="any" style="width:100%;background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:.5rem .75rem;color:var(--text);font-size:.85rem;font-family:'JetBrains Mono',monospace;outline:none" type="number"/>
 </div>
 <div style="display:flex;gap:.4rem">
-<button onclick="confirmCustomCoin()" style="background:var(--accent);color:#000;border:none;border-radius:8px;padding:.5rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit">✓ OK</button>
-<button onclick="closeCustomCoin()" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--bear);border-radius:8px;padding:.5rem .75rem;font-size:.8rem;cursor:pointer;font-family:inherit">✕</button>
+<button onclick="confirmCustomCoin()" style="background:var(--accent);color:#000;border:none;border-radius:8px;padding:.5rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit"><i class="ph ph-check"></i> OK</button>
+<button onclick="closeCustomCoin()" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--bear);border-radius:8px;padding:.5rem .75rem;font-size:.8rem;cursor:pointer;font-family:inherit"><i class="ph ph-x"></i></button>
 </div>
 </div>
-<div id="customError" style="display:none;font-size:.72rem;color:var(--bear);margin-top:.5rem">⚠️ Coin Symbol နှင့် Price ထည့်ပါ။</div>
+<div id="customError" style="display:none;font-size:.72rem;color:var(--bear);margin-top:.5rem"><i class="ph ph-warning"></i> Coin Symbol နှင့် Price ထည့်ပါ။</div>
 </div>
-<div class="chdr" id="chdr">📈 LONG · BTC · 1× Leverage</div>
+<div class="chdr" id="chdr"><i class="ph ph-trend-up"></i> LONG · BTC · 1× Leverage</div>
 <div class="cg2">
-<div class="cf"><label>💰 Portfolio ($)</label><input id="c_cap" oninput="cc()" type="number" value="1000"/></div>
-<div class="cf"><label>⚠️ Risk % per Trade</label><input id="c_rsk" oninput="cc()" step=".5" type="number" value="2"/></div>
-<div class="cf"><label>🎯 Entry Price ($)</label><input id="c_ent" oninput="cc()" type="number" value="83000"/></div>
-<div class="cf"><label>🛑 Stop Loss ($)</label><input id="c_sl" oninput="cc()" type="number" value="80000"/></div>
-<div class="cf"><label>🎯 Take Profit ($)</label><input id="c_tp" oninput="cc()" type="number" value="92000"/></div>
-<div class="cf"><label>⚡ Leverage (1–20×)</label><input id="c_lev" max="20" min="1" oninput="cc()" type="number" value="1"/></div>
-<div class="cf"><label>💸 Fee % (per side)</label><input id="c_fee" oninput="cc()" step=".05" type="number" value="0.1"/></div>
-<div class="cf"><label>📐 Direction</label><div style="display:flex;gap:.4rem;margin-top:.3rem"><button class="db on" id="dL" onclick="sd('LONG')">📈 LONG</button><button class="db" id="dS" onclick="sd('SHORT')">📉 SHORT</button></div></div>
+<div class="cf"><label><i class="ph ph-currency-dollar"></i> Portfolio ($)</label><input id="c_cap" oninput="cc()" type="number" value="1000"/></div>
+<div class="cf"><label><i class="ph ph-warning"></i> Risk % per Trade</label><input id="c_rsk" oninput="cc()" step=".5" type="number" value="2"/></div>
+<div class="cf"><label><i class="ph ph-crosshair-simple"></i> Entry Price ($)</label><input id="c_ent" oninput="cc()" type="number" value="83000"/></div>
+<div class="cf"><label><i class="ph ph-stop-circle"></i> Stop Loss ($)</label><input id="c_sl" oninput="cc()" type="number" value="80000"/></div>
+<div class="cf"><label><i class="ph ph-crosshair-simple"></i> Take Profit ($)</label><input id="c_tp" oninput="cc()" type="number" value="92000"/></div>
+<div class="cf"><label><i class="ph ph-lightning"></i> Leverage (1–20×)</label><input id="c_lev" max="20" min="1" oninput="cc()" type="number" value="1"/></div>
+<div class="cf"><label><i class="ph ph-money"></i> Fee % (per side)</label><input id="c_fee" oninput="cc()" step=".05" type="number" value="0.1"/></div>
+<div class="cf"><label><i class="ph ph-ruler"></i> Direction</label><div style="display:flex;gap:.4rem;margin-top:.3rem"><button class="db on" id="dL" onclick="sd('LONG')"><i class="ph ph-trend-up"></i> LONG</button><button class="db" id="dS" onclick="sd('SHORT')"><i class="ph ph-trend-down"></i> SHORT</button></div></div>
 </div>
 <div class="rgrid">
 <div class="ri"><div class="ri-l">Max Loss</div><div class="ri-v" id="r_rsk" style="color:var(--bear)">$20</div></div>
@@ -3429,14 +3491,14 @@ body.light .g-ex{color:#718096;}
 <div class="ri"><div class="ri-l">TP Distance</div><div class="ri-v" id="r_tpp" style="color:var(--muted2)">10.8%</div></div>
 </div>
 <div class="rr-wrap">
-<div style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted2);margin-bottom:.3rem"><span>🔴 Risk</span><span id="rrW" style="color:var(--gold)"></span><span>🟢 Reward</span></div>
+<div style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted2);margin-bottom:.3rem"><span><i class="ph ph-circle"></i> Risk</span><span id="rrW" style="color:var(--gold)"></span><span><i class="ph ph-circle"></i> Reward</span></div>
 <div class="rr-bar"><div class="rr-r" id="rrR" style="width:30%"></div><div class="rr-g"></div></div>
 </div>
 <div class="liq" id="liqEl"></div>
 </div>
 <div class="g2">
 <div class="card">
-<div class="card-h">📏 Risk Rules</div>
+<div class="card-h"><i class="ph ph-ruler"></i> Risk Rules</div>
 <div style="display:flex;flex-direction:column;gap:.6rem">
 <div class="ib bull-b" style="margin:0"><strong>1–2% Rule</strong><br/>Trade တစ်ကြိမ်တွင် Portfolio ၏ 1-2% ထက် မပိုမဆုံးအောင် Position Size ချိန်ပါ။</div>
 <div class="ib gold-b" style="margin:0"><strong>1:2 R:R Minimum</strong><br/>$10 ဆုံးနိုင်ပါက $20 ရနိုင်မှ Trade ဝင် — R:R 1:2 အောက် = Skip။</div>
@@ -3445,7 +3507,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card">
-<div class="card-h">🛑 Stop Loss Strategy</div>
+<div class="card-h"><i class="ph ph-stop-circle"></i> Stop Loss Strategy</div>
 <div style="display:flex;flex-direction:column;gap:.6rem">
 <div class="ib bull-b" style="margin:0"><strong>Structure SL</strong><br/>Long = Recent Swing Low အောက်။<br/>Short = Recent Swing High အပေါ်။<br/>wick ၏ tip ကနေ 1-2% ထပ် margin ထားပါ။</div>
 <div class="ib gold-b" style="margin:0"><strong>ATR-based SL</strong><br/>ATR × 1.5–2 ကို Entry မှ နုတ်ပြီး SL — Volatility ပေါ်မူတည်ပြီး Adaptive ဖြစ်။</div>
@@ -3455,7 +3517,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div class="card" style="border-color:rgba(245,158,11,.25)">
-<div class="card-h" style="color:var(--gold)">🏆 Professional Trading Commandments</div>
+<div class="card-h" style="color:var(--gold)"><i class="ph ph-trophy"></i> Professional Trading Commandments</div>
 <div class="g3" style="gap:.75rem">
 <div class="ib gold-b" style="margin:0"><strong>① Plan Before Entry</strong><br/>Entry, SL, TP, Position Size — Trade မဝင်ခင် ကြိုတင်သတ်မှတ်ပြီးမှ ဝင်။</div>
 <div class="ib gold-b" style="margin:0"><strong>② Emotion = Enemy</strong><br/>FOMO, Fear, Greed — ဒီ ၃ ခုသည် Trading Account ဖျက်ဆီး၏ ၁ နံပါတ်ကြောင်း။</div>
@@ -3469,7 +3531,7 @@ body.light .g-ex{color:#718096;}
 <!-- ═══════════════ JOURNAL ═══════════════ -->
 <section class="sec" id="journal">
 <div class="pg-hdr">
-<h2>📓 Trade Journal</h2>
+<h2><i class="ph ph-notebook"></i> Trade Journal</h2>
 <p>Professional Trader ၁၀ ဦးထဲ ၇ ဦး Journal ရေးသည် — Win Rate တိုးတက်ရန်နဲ့ Mistake ပြန်မထပ်ရန် အကောင်းဆုံး Tool။</p>
 </div>
 <div class="jstats">
@@ -3484,7 +3546,7 @@ body.light .g-ex{color:#718096;}
 <div class="card">
 <div class="card-h">➕ Trade မှတ်တမ်းတင်ရန်</div>
 <div class="cg2" style="margin-bottom:.9rem">
-<div class="cf"><label class="j-lbl">📅 Date</label><input class="j-inp" id="jd" type="date"/></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-calendar"></i> Date</label><input class="j-inp" id="jd" type="date"/></div>
 <div class="cf"><label class="j-lbl">🪙 Pair</label>
 <select class="j-inp" id="jp" onchange="togglePairInput(this)">
 <option>BTC/USDT</option>
@@ -3500,15 +3562,15 @@ body.light .g-ex{color:#718096;}
 </select>
 <input id="jpCustom" oninput="this.value=this.value.toUpperCase()" placeholder="e.g. PEPE/USDT, WIF/BTC ..." style="display:none;margin-top:.4rem;width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:.45rem .75rem;color:var(--text);font-size:.82rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;outline:none" type="text"/>
 </div>
-<div class="cf"><label class="j-lbl">📐 Direction</label><select class="j-inp" id="jdir"><option value="LONG">📈 LONG</option><option value="SHORT">📉 SHORT</option></select></div>
-<div class="cf"><label class="j-lbl">⏱ Timeframe</label><select class="j-inp" id="jtf"><option>1m</option><option>5m</option><option>15m</option><option>1H</option><option selected="">4H</option><option>1D</option><option>1W</option></select></div>
-<div class="cf"><label class="j-lbl">🎯 Entry ($)</label><input class="j-inp" id="jent" placeholder="e.g. 83000" type="number"/></div>
-<div class="cf"><label class="j-lbl">🚪 Exit ($)</label><input class="j-inp" id="jext" placeholder="e.g. 87000" type="number"/></div>
-<div class="cf"><label class="j-lbl">🛑 Stop Loss ($)</label><input class="j-inp" id="jsl" placeholder="e.g. 81000" type="number"/></div>
-<div class="cf"><label class="j-lbl">💰 Size ($)</label><input class="j-inp" id="jsz" placeholder="e.g. 500" type="number"/></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-ruler"></i> Direction</label><select class="j-inp" id="jdir"><option value="LONG"><i class="ph ph-trend-up"></i> LONG</option><option value="SHORT"><i class="ph ph-trend-down"></i> SHORT</option></select></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-timer"></i> Timeframe</label><select class="j-inp" id="jtf"><option>1m</option><option>5m</option><option>15m</option><option>1H</option><option selected="">4H</option><option>1D</option><option>1W</option></select></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-crosshair-simple"></i> Entry ($)</label><input class="j-inp" id="jent" placeholder="e.g. 83000" type="number"/></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-door"></i> Exit ($)</label><input class="j-inp" id="jext" placeholder="e.g. 87000" type="number"/></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-stop-circle"></i> Stop Loss ($)</label><input class="j-inp" id="jsl" placeholder="e.g. 81000" type="number"/></div>
+<div class="cf"><label class="j-lbl"><i class="ph ph-currency-dollar"></i> Size ($)</label><input class="j-inp" id="jsz" placeholder="e.g. 500" type="number"/></div>
 </div>
 <div style="margin-bottom:.85rem">
-<label class="j-lbl">🏷 Strategy / Setup</label>
+<label class="j-lbl"><i class="ph ph-tag"></i> Strategy / Setup</label>
 <div class="tag-row">
 <button class="st" onclick="this.classList.toggle('on')">Breakout</button>
 <button class="st" onclick="this.classList.toggle('on')">Support Bounce</button>
@@ -3524,14 +3586,14 @@ body.light .g-ex{color:#718096;}
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
-<label class="j-lbl">🧠 Emotion</label>
+<label class="j-lbl"><i class="ph ph-brain"></i> Emotion</label>
 <div class="tag-row" id="eRow">
-<button class="eb" onclick="se(this)">😌 Calm</button>
-<button class="eb" onclick="se(this)">😤 FOMO</button>
-<button class="eb" onclick="se(this)">😰 Fear</button>
-<button class="eb" onclick="se(this)">🤑 Greedy</button>
-<button class="eb" onclick="se(this)">😎 Confident</button>
-<button class="eb" onclick="se(this)">😵 Overtrade</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-smiley"></i> Calm</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-smiley-angry"></i> FOMO</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-smiley-nervous"></i> Fear</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-money-wavy"></i> Greedy</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-smiley"></i> Confident</button>
+<button class="eb" onclick="se(this)"><i class="ph ph-smiley-x-eyes"></i> Overtrade</button>
 </div>
 </div>
 <div>
@@ -3548,7 +3610,7 @@ body.light .g-ex{color:#718096;}
 </div>
 <div class="g2" style="margin-bottom:.85rem">
 <div>
-<label class="j-lbl">⭐ Trade Grade</label>
+<label class="j-lbl"><i class="ph ph-star"></i> Trade Grade</label>
 <div style="display:flex;gap:.4rem">
 <button class="gb" data-g="A" onclick="sg(this)">A</button>
 <button class="gb" data-g="B" onclick="sg(this)">B</button>
@@ -3558,7 +3620,7 @@ body.light .g-ex{color:#718096;}
 </div>
 </div>
 <div>
-<label class="j-lbl">📝 Note / သင်ခန်းစာ</label>
+<label class="j-lbl"><i class="ph ph-pencil"></i> Note / သင်ခန်းစာ</label>
 <textarea class="j-inp" id="jnote" placeholder="ဒီ Trade ကနေ ဘာ သင်ယူခဲ့လဲ..." rows="2"></textarea>
 </div>
 </div>
@@ -3566,13 +3628,13 @@ body.light .g-ex{color:#718096;}
 </div>
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
-<div class="card-h" style="margin:0">📋 မှတ်တမ်းများ</div>
+<div class="card-h" style="margin:0"><i class="ph ph-clipboard-text"></i> မှတ်တမ်းများ</div>
 <div style="display:flex;gap:.4rem">
 <select class="flt" id="jfl" onchange="renderJ()"><option value="ALL">All</option><option value="WIN">Wins</option><option value="LOSS">Losses</option><option value="LONG">Long</option><option value="SHORT">Short</option></select>
-<button class="clr" onclick="clearJ()">🗑 Clear</button>
+<button class="clr" onclick="clearJ()"><i class="ph ph-trash"></i> Clear</button>
 </div>
 </div>
-<div id="jEmp" style="text-align:center;padding:2.5rem;color:var(--muted2)"><div style="font-size:2rem;margin-bottom:.4rem">📭</div>မှတ်တမ်း မရှိသေးပါ</div>
+<div id="jEmp" style="text-align:center;padding:2.5rem;color:var(--muted2)"><div style="font-size:2rem;margin-bottom:.4rem"><i class="ph ph-envelope-open"></i></div>မှတ်တမ်း မရှိသေးပါ</div>
 <div id="jList" style="display:flex;flex-direction:column;gap:.5rem"></div>
 </div>
 </section>
@@ -3616,7 +3678,7 @@ body.light .g-ex{color:#718096;}
   <!-- Grid -->
   <div class="gl-grid" id="glGrid"></div>
   <div class="gl-no-results" id="glNoResults">
-    <h3>🔍 ရှာမတွေ့ပါ</h3>
+    <h3><i class="ph ph-magnifying-glass"></i> ရှာမတွေ့ပါ</h3>
     <p>ရှာဖွေမှုနှင့် ကိုက်ညီသော စကားလုံး မတွေ့ပါ။</p>
   </div>
 
@@ -3954,12 +4016,12 @@ body.light .g-ex{color:#718096;}
 
   <div class="basics-grid">
     <div class="basic-card">
-      <span class="basic-icon">📊</span>
+      <span class="basic-icon"><i class="ph ph-chart-bar"></i></span>
       <div class="basic-title">Market Structure</div>
       <div class="basic-desc">Crypto market သည် 24/7 ဖွင့်နေသော global market ဖြစ်သည်။ NYSE ကဲ့သို့ central exchange မရှိဘဲ decentralized ဖြစ်သောကြောင့် volatility ပိုများသည်။ Bull market (တက်ချိန်) နှင့် Bear market (ကျချိန်) cycle ကို နားလည်ရမည်</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">💹</span>
+      <span class="basic-icon"><i class="ph ph-chart-line-up"></i></span>
       <div class="basic-title">Order Types</div>
       <div class="basic-desc"><b style="color:var(--accent)">Market Order</b> — ချက်ချင်း current price တွင် ဝယ်/ရောင်း<br><b style="color:var(--accent)">Limit Order</b> — သတ်မှတ်ထားသော price တွင်သာ execute<br><b style="color:var(--accent)">Stop Order</b> — trigger price ရောက်ချိန် execute<br><b style="color:var(--accent)">Stop-Limit</b> — Stop + Limit ပေါင်းစပ်</div>
     </div>
@@ -3969,27 +4031,27 @@ body.light .g-ex{color:#718096;}
       <div class="basic-desc"><b style="color:var(--accent3)">Long (Buy)</b> — Price တက်မည်ဟု ယုံကြည်၍ ဝယ်ယူကာ profit ရည်ရွယ်ခြင်း<br><b style="color:var(--danger)">Short (Sell)</b> — Price ကျမည်ဟု ယုံကြည်၍ ချေးပြီး ရောင်းကာ နောက်မှ ပြန်ဝယ်ကာ profit ရည်ရွယ်ခြင်း</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">🔢</span>
+      <span class="basic-icon"><i class="ph ph-hash"></i></span>
       <div class="basic-title">Leverage ကိုနားလည်ပါ</div>
       <div class="basic-desc">Leverage သည် capital ကို magnify ပြုသည် — 10x leverage ဆိုလျှင် $100 ဖြင့် $1,000 position ထိနိုင်သည်။ Profit ကို 10 ဆ မြင့်ပေးသောကဲ့သို့ Loss ကိုလည်း 10 ဆ မြင့်ပေးသောကြောင့် beginner များ ရှောင်ကွဲသင့်သည်</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">📈</span>
+      <span class="basic-icon"><i class="ph ph-trend-up"></i></span>
       <div class="basic-title">Market Cycles</div>
       <div class="basic-desc">Crypto market တွင် Bitcoin Halving cycle (4 နှစ်တစ်ကြိမ်) ရှိသည်။ Accumulation → Markup → Distribution → Markdown ဆိုသော 4 phase cycle ကို နားလည်ပါ</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">🏦</span>
+      <span class="basic-icon"><i class="ph ph-bank"></i></span>
       <div class="basic-title">Exchange Types</div>
       <div class="basic-desc"><b style="color:var(--accent)">CEX</b> (Centralized) — Binance, Coinbase — အသုံးပြုရ လွယ်ကူသည် သို့သော် custody မကိုင်<br><b style="color:var(--accent2)">DEX</b> (Decentralized) — Uniswap, dYdX — Self-custody သို့သော် complex</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">🔐</span>
+      <span class="basic-icon"><i class="ph ph-lock-key"></i></span>
       <div class="basic-title">Wallet Types</div>
       <div class="basic-desc"><b style="color:var(--warning)">Hot Wallet</b> — Internet ချိတ်ထား — အသုံးပြုရ လွယ်သည် သို့သော် hack risk ရှိ<br><b style="color:var(--accent3)">Cold Wallet</b> — Hardware device — ပိုလုံခြုံသည် — long-term holding အတွက်</div>
     </div>
     <div class="basic-card">
-      <span class="basic-icon">📉</span>
+      <span class="basic-icon"><i class="ph ph-trend-down"></i></span>
       <div class="basic-title">Volatility ကိုနားလည်ပါ</div>
       <div class="basic-desc">Bitcoin တစ်ရက်တည်း 10-20% ကျဆင်း/တက်နိုင်သည်။ Altcoins 30-50% ပင် ဖြစ်နိုင်သည်။ High volatility = High risk = High opportunity ဟုနားလည်ပြီး plan ချပါ</div>
     </div>
@@ -4138,12 +4200,12 @@ body.light .g-ex{color:#718096;}
   <div class="info-box"><b>Indicator မှားယူနားလည်မှု</b> — Indicator သည် "ဝယ်" "ရောင်း" ဆိုသော signal ပေးသည်မဟုတ်ဘဲ probability ပေးသည်သာ ဖြစ်သည်။ 100% accurate indicator မရှိ</div>
 
   <div class="ta-tabs" id="ta-tabs">
-    <button class="ta-tab active" onclick="switchTA(this,'all')">အားလုံး</button>
-    <button class="ta-tab" onclick="switchTA(this,'momentum')">Momentum</button>
-    <button class="ta-tab" onclick="switchTA(this,'trend')">Trend</button>
-    <button class="ta-tab" onclick="switchTA(this,'volatility')">Volatility</button>
-    <button class="ta-tab" onclick="switchTA(this,'volume')">Volume</button>
-    <button class="ta-tab" onclick="switchTA(this,'support')">Support/Resistance</button>
+    <button class="ta-tab active" onclick="acSwitchTA(this,'all')">အားလုံး</button>
+    <button class="ta-tab" onclick="acSwitchTA(this,'momentum')">Momentum</button>
+    <button class="ta-tab" onclick="acSwitchTA(this,'trend')">Trend</button>
+    <button class="ta-tab" onclick="acSwitchTA(this,'volatility')">Volatility</button>
+    <button class="ta-tab" onclick="acSwitchTA(this,'volume')">Volume</button>
+    <button class="ta-tab" onclick="acSwitchTA(this,'support')">Support/Resistance</button>
   </div>
   <div class="ta-grid" id="ta-grid"></div>
 </div>
@@ -4302,7 +4364,7 @@ const strats=[
     metrics:[{k:'Time Frame',v:'2ရက်–3ပတ်'},{k:'Risk',v:'Medium-High'},{k:'Skill',v:'Intermediate'}],
     suitable:'Technical analysis ကိုသင်ပြီးသော | တစ်ရက် 1–2 နာရီ chart ကြည့်နိုင်သော | Daily trade မလိုသော',
     steps:['Higher timeframe (4H, Daily, Weekly) ဦးစွာ analyze','Key Support/Resistance levels identify','RSI + MACD ဖြင့် entry/exit timing confirm','Entry: Support တွင် Bounce ဖြစ်ကြောင်းကို confirm','SL: Support level ၏ အောက် | TP: Next resistance level']},
-  {id:'scalp',cat:'short',icon:'⚡',ibg:'rgba(239,68,68,0.1)',ic:'#ef4444',tag:'ADVANCED',tbg:'rgba(239,68,68,0.1)',tc:'#ef4444',
+  {id:'scalp',cat:'short',icon:'<i class="ph ph-lightning"></i>',ibg:'rgba(239,68,68,0.1)',ic:'#ef4444',tag:'ADVANCED',tbg:'rgba(239,68,68,0.1)',tc:'#ef4444',
     title:'Scalping',
     desc:'မိနစ်ပိုင်းမှ နာရီပိုင်းအတွင်း မြန်မြန်ဆန်ဆန် ဝယ်ရောင်းသော strategy — တစ်ကြိမ် 0.5–2% profit မျောက်ကာ accumulate ပြုသည်',
     metrics:[{k:'Time Frame',v:'မိနစ်–နာရီ'},{k:'Risk',v:'Very High'},{k:'Skill',v:'Advanced Only'}],
@@ -4367,10 +4429,10 @@ function rc(){
   const f=document.getElementById('rrfill');
   f.style.width=Math.min(rr/4*100,100)+'%';
   const adv=document.getElementById('rradv');
-  if(rr>=3){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.textContent='✓ Excellent — R/R အလွန်ကောင်း (1:3+)'}
-  else if(rr>=2){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.textContent='✓ Good — Trade ဝင်သင့်သော R/R (1:2+)'}
+  if(rr>=3){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.innerHTML='<i class="ph ph-check"></i> Excellent — R/R အလွန်ကောင်း (1:3+)'}
+  else if(rr>=2){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.innerHTML='<i class="ph ph-check"></i> Good — Trade ဝင်သင့်သော R/R (1:2+)'}
   else if(rr>=1){f.style.background='var(--warning)';adv.style.color='var(--warning)';adv.textContent='△ Marginal — TP ကို တိုးချဲ့ပါ'}
-  else{f.style.background='var(--danger)';adv.style.color='var(--danger)';adv.textContent='✕ Poor — ဤ trade ကို skip ပါ'}
+  else{f.style.background='var(--danger)';adv.style.color='var(--danger)';adv.innerHTML='<i class="ph ph-x"></i> Poor — ဤ trade ကို skip ပါ'}
 }
 rc();
 
@@ -4520,14 +4582,14 @@ const _cpg=document.getElementById('cpat-grid');if(_cpg)_cpg.innerHTML=cpats.map
 
 // PSYCHOLOGY
 const psychs=[
-  {icon:'😨',title:'Fear (ကြောက်ရွံ့ခြင်း)',desc:'Loss ဆုံးနေသောကြောင့် ဖြစ်ရသော ကြောက်ရွံ့မှုသည် premature exit ဖြစ်စေသည် — Good trade မှ ချနေသောဖြင့် overall performance ကိုထိခိုက်',fix:'Fix: Pre-defined exit rules ဖြင့် emotion ကို override ပါ'},
-  {icon:'🤑',title:'Greed (လောဘ)',desc:'Profit ရနေသောကြောင့် TP မထုတ်ဘဲ "ပိုတက်မည်" ဟုထင်ကာ ဆက်ကိုင်ခြင်း — Profit ကို loss ဖြစ်ပြောင်းစေတတ်',fix:'Fix: TP level reach ရလျှင် partial/full close — rule ကို မပျက်ကျ'},
-  {icon:'😤',title:'Overconfidence',desc:'Win streak ကြောင့် မိမိ ability ကို overestimate ပြုခြင်း — Position size ကို plan မထားဘဲ ကြီးမြှင့်ခြင်း — Drawdown ကြီးမားစေ',fix:'Fix: Win rate ကောင်းသောကြောင့် next trade ကောင်းမည်ဟု မဆိုနိုင်'},
-  {icon:'😞',title:'Revenge Trading',desc:'Loss ဆုံးပြီးနောက် ချက်ချင်း recover ရမည်ဟု emotion ဖြင့် ပြန်ဝင်ခြင်း — Bigger position + less analysis = bigger loss',fix:'Fix: Loss ဆုံးလျှင် screen ပိတ်ပြီး break ယူပါ — rule မဟုတ်'},
-  {icon:'😰',title:'FOMO (ကျန်ရစ်မည်ကိုကြောက်)',desc:'Price တက်နေသည်ကြည့်ပြီး rush ဝင်ဝယ်ခြင်း — Peak တွင် ဝင်ပြီး correction ကို ကြုံတွေ့ရတတ် — Social media hype အကျိုးဆက်',fix:'Fix: မနောက်တဖြတ်ဖြစ်ပါ — Next opportunity အမြဲရှိသည်'},
-  {icon:'🙏',title:'Hope Trading',desc:'Analysis မဟုတ်ဘဲ hope ဖြင့် position ကိုင်ဆောင်ခြင်း — "မည်သို့မည်ပုံ ပြန်တက်လာမည်" ဟု SL ကို ignore ပြုခြင်း',fix:'Fix: Hope is not a strategy — SL hit ဖြစ်လျှင် plan မှန်မှ plan မဟုတ်'},
-  {icon:'📱',title:'Screen Addiction',desc:'Price ကို minute တိုင်း ကြည့်ခြင်းသည် impulsive decision ဖြစ်စေ — Noise (short-term movement) ကို signal ဟုမှားယူစေ',fix:'Fix: Analysis timeframe ကို set ပြီး reminder တစ်ကြိမ်သာ ကြည့်'},
-  {icon:'📝',title:'No Trading Journal',desc:'Trade record မမှတ်ခြင်းသည် မည်သည့် mistake ကမည်မျှ ဖြစ်ပေါ်နေသည်ကို သိမရ — Improvement မဖြစ်နိုင်',fix:'Fix: Entry, Exit, Reason, Emotion, Outcome ကို မှတ်ပါ'},
+  {icon:'<i class="ph ph-smiley-nervous"></i>',title:'Fear (ကြောက်ရွံ့ခြင်း)',desc:'Loss ဆုံးနေသောကြောင့် ဖြစ်ရသော ကြောက်ရွံ့မှုသည် premature exit ဖြစ်စေသည် — Good trade မှ ချနေသောဖြင့် overall performance ကိုထိခိုက်',fix:'Fix: Pre-defined exit rules ဖြင့် emotion ကို override ပါ'},
+  {icon:'<i class="ph ph-money-wavy"></i>',title:'Greed (လောဘ)',desc:'Profit ရနေသောကြောင့် TP မထုတ်ဘဲ "ပိုတက်မည်" ဟုထင်ကာ ဆက်ကိုင်ခြင်း — Profit ကို loss ဖြစ်ပြောင်းစေတတ်',fix:'Fix: TP level reach ရလျှင် partial/full close — rule ကို မပျက်ကျ'},
+  {icon:'<i class="ph ph-smiley-angry"></i>',title:'Overconfidence',desc:'Win streak ကြောင့် မိမိ ability ကို overestimate ပြုခြင်း — Position size ကို plan မထားဘဲ ကြီးမြှင့်ခြင်း — Drawdown ကြီးမားစေ',fix:'Fix: Win rate ကောင်းသောကြောင့် next trade ကောင်းမည်ဟု မဆိုနိုင်'},
+  {icon:'<i class="ph ph-smiley-sad"></i>',title:'Revenge Trading',desc:'Loss ဆုံးပြီးနောက် ချက်ချင်း recover ရမည်ဟု emotion ဖြင့် ပြန်ဝင်ခြင်း — Bigger position + less analysis = bigger loss',fix:'Fix: Loss ဆုံးလျှင် screen ပိတ်ပြီး break ယူပါ — rule မဟုတ်'},
+  {icon:'<i class="ph ph-smiley-nervous"></i>',title:'FOMO (ကျန်ရစ်မည်ကိုကြောက်)',desc:'Price တက်နေသည်ကြည့်ပြီး rush ဝင်ဝယ်ခြင်း — Peak တွင် ဝင်ပြီး correction ကို ကြုံတွေ့ရတတ် — Social media hype အကျိုးဆက်',fix:'Fix: မနောက်တဖြတ်ဖြစ်ပါ — Next opportunity အမြဲရှိသည်'},
+  {icon:'<i class="ph ph-hands-praying"></i>',title:'Hope Trading',desc:'Analysis မဟုတ်ဘဲ hope ဖြင့် position ကိုင်ဆောင်ခြင်း — "မည်သို့မည်ပုံ ပြန်တက်လာမည်" ဟု SL ကို ignore ပြုခြင်း',fix:'Fix: Hope is not a strategy — SL hit ဖြစ်လျှင် plan မှန်မှ plan မဟုတ်'},
+  {icon:'<i class="ph ph-device-mobile"></i>',title:'Screen Addiction',desc:'Price ကို minute တိုင်း ကြည့်ခြင်းသည် impulsive decision ဖြစ်စေ — Noise (short-term movement) ကို signal ဟုမှားယူစေ',fix:'Fix: Analysis timeframe ကို set ပြီး reminder တစ်ကြိမ်သာ ကြည့်'},
+  {icon:'<i class="ph ph-pencil"></i>',title:'No Trading Journal',desc:'Trade record မမှတ်ခြင်းသည် မည်သည့် mistake ကမည်မျှ ဖြစ်ပေါ်နေသည်ကို သိမရ — Improvement မဖြစ်နိုင်',fix:'Fix: Entry, Exit, Reason, Emotion, Outcome ကို မှတ်ပါ'},
 ];
 
 const _psg=document.getElementById('psych-grid');if(_psg)_psg.innerHTML=psychs.map(p=>`
@@ -4556,7 +4618,7 @@ const _ml=document.getElementById('mistakes-list');if(_ml)_ml.innerHTML=mistakes
     <div>
       <div class="m-title">${m.title}</div>
       <div class="m-desc">${m.desc}</div>
-      <div class="m-fix">✓ ${m.fix.replace('Fix: ','')}</div>
+      <div class="m-fix"><i class="ph ph-check"></i> ${m.fix.replace('Fix: ','')}</div>
     </div>
   </div>`).join('');
 
@@ -4586,7 +4648,7 @@ function renderCL(id,items,countId){
   const el=document.getElementById(id);
   el.innerHTML=items.map((item,i)=>`
     <div class="cl-item" onclick="toggleCL(this,'${countId}',${items.length})">
-      <div class="cl-box-el">✓</div>
+      <div class="cl-box-el"><i class="ph ph-check"></i></div>
       <span class="cl-txt">${item}</span>
     </div>`).join('');
   updateCount(countId,0,items.length);
@@ -4686,8 +4748,8 @@ function ansQ(el,idx){
   document.querySelectorAll('.q-opt').forEach(o=>o.style.pointerEvents='none');
   document.querySelectorAll('.q-opt')[q.ans].classList.add('correct');
   const fb=document.getElementById('qfb');
-  if(idx===q.ans){quizSc++;el.classList.add('correct');fb.innerHTML=`<b>✓ မှန်ကန်ပါသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show ok'}
-  else{el.classList.add('wrong');fb.innerHTML=`<b>✕ မှားယွင်းသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show bad'}
+  if(idx===q.ans){quizSc++;el.classList.add('correct');fb.innerHTML=`<b><i class="ph ph-check"></i> မှန်ကန်ပါသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show ok'}
+  else{el.classList.add('wrong');fb.innerHTML=`<b><i class="ph ph-x"></i> မှားယွင်းသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show bad'}
   document.getElementById('qscore-live').textContent='Score: '+quizSc;
   if(qi<qs.length-1)document.getElementById('qnext').style.display='inline-block';
   else setTimeout(showResult,1000);
@@ -4746,6 +4808,16 @@ function go(id){
   document.getElementById(id).classList.add('on');
   document.querySelector('[data-t="'+id+'"]').classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
+  // Academy tab ရောက်သောအခါ checklist နှင့် glossary ကို re-render
+  if(id==='academy'){
+    if(typeof acRenderCL==='function'&&typeof acClEntry!=='undefined'){
+      acRenderCL('ac-cl-entry',acClEntry,'ac-cl1-count');
+      acRenderCL('ac-cl-exit',acClExit,'ac-cl2-count');
+    }
+    if(typeof acRenderGloss==='function') acRenderGloss();
+    if(typeof ac_renderTA==='function') ac_renderTA('all');
+    if(typeof ac_renderStrats==='function') ac_renderStrats('all');
+  }
   // Home tab ပြန်ရောက်သောအခါ qc cards 1s delay နဲ့ပြသ
   if(id==='home'){
     document.querySelectorAll('.qc').forEach(function(c){
@@ -4783,10 +4855,28 @@ function ur(v){
   document.getElementById('rsiN').style.transformOrigin='130px 130px';
   const el=document.getElementById('rsiV'),st=document.getElementById('rsiSt');
   el.textContent=v;
-  if(v<=30){el.style.color='var(--bull)';st.textContent='🟢 Oversold — ဝယ်ရန် Signal ဖြစ်နိုင်';}
-  else if(v>=70){el.style.color='var(--bear)';st.textContent='🔴 Overbought — ရောင်းရန် Signal ဖြစ်နိုင်';}
-  else if(v<50){el.style.color='var(--gold)';st.textContent='🟡 Bearish Neutral Zone';}
-  else{el.style.color='var(--gold)';st.textContent='🟡 Bullish Neutral Zone';}
+  if(v<=20){
+    el.style.color='var(--bull)';
+    st.innerHTML='<i class="ph ph-trend-up" style="color:var(--bull)"></i> <strong style="color:var(--bull)">Strong Oversold</strong> — ပြင်းထန်သော Buy Signal';
+  } else if(v<=30){
+    el.style.color='var(--bull)';
+    st.innerHTML='<i class="ph ph-trend-up" style="color:var(--bull)"></i> <strong style="color:var(--bull)">Oversold</strong> — ဝယ်ရန် Signal ဖြစ်နိုင်';
+  } else if(v<=45){
+    el.style.color='var(--gold)';
+    st.innerHTML='<i class="ph ph-minus" style="color:var(--gold)"></i> <strong style="color:var(--gold)">Bearish Neutral</strong> — Downtrend ဆက်နိုင်';
+  } else if(v<=55){
+    el.style.color='var(--muted3)';
+    st.innerHTML='<i class="ph ph-equals" style="color:var(--muted3)"></i> <strong style="color:var(--muted3)">Neutral Zone</strong> — Trend မသေချာ၊ စောင့်ကြည့်';
+  } else if(v<=65){
+    el.style.color='var(--gold)';
+    st.innerHTML='<i class="ph ph-trend-up" style="color:var(--gold)"></i> <strong style="color:var(--gold)">Bullish Neutral</strong> — Uptrend ဆက်နိုင်';
+  } else if(v<=75){
+    el.style.color='var(--bear)';
+    st.innerHTML='<i class="ph ph-warning" style="color:var(--bear)"></i> <strong style="color:var(--bear)">Approaching Overbought</strong> — TP ကို စဉ်းစားပါ';
+  } else {
+    el.style.color='var(--bear)';
+    st.innerHTML='<i class="ph ph-trend-down" style="color:var(--bear)"></i> <strong style="color:var(--bear)">Overbought</strong> — ရောင်းရန် / Exit Signal';
+  }
 }
 
 // CANDLE SUB-TABS
@@ -4896,12 +4986,12 @@ function cc(){
   const tot=rA+(net>0?net:0);
   document.getElementById('rrR').style.width=Math.min(72,tot?rA/tot*100:50)+'%';
   const wE=document.getElementById('rrW');
-  wE.textContent=rr<1?'⚠️ R:R < 1 — Skip':rr>=2?'✅ Good Setup':'⚡ Acceptable';
+  wE.innerHTML=rr<1?'<i class="ph ph-warning"></i> R:R < 1 — Skip':rr>=2?'✅ Good Setup':'<i class="ph ph-lightning"></i> Acceptable';
   wE.style.color=rr<1?'var(--bear)':rr>=2?'var(--bull)':'var(--gold)';
   const lE=document.getElementById('liqEl');
-  if(lev>1){lE.style.display='block';lE.textContent='⚡ Leverage '+lev+'× — Liquidation ≈ '+((100/lev)*.9).toFixed(1)+'% move';}
+  if(lev>1){lE.style.display='block';lE.innerHTML='<i class="ph ph-lightning"></i> Leverage '+lev+'× — Liquidation ≈ '+((100/lev)*.9).toFixed(1)+'% move';}
   else lE.style.display='none';
-  document.getElementById('chdr').textContent=(cDir==='LONG'?'📈 LONG':'📉 SHORT')+' · '+cCoin+' · '+lev+'×';
+  document.getElementById('chdr').innerHTML=(cDir==='LONG'?'<i class="ph ph-trend-up"></i> LONG':'<i class="ph ph-trend-down"></i> SHORT')+' · '+cCoin+' · '+lev+'×';
 }
 
 // JOURNAL
@@ -4991,14 +5081,14 @@ function renderJ(){
     return`<div class="je ${w?'win':'loss'}">
       <div class="je-r1">
         <div style="display:flex;align-items:center;gap:.45rem">
-          <span>${e.dir==='LONG'?'📈':'📉'}</span>
+          <span>${e.dir==='LONG'?'<i class="ph ph-trend-up"></i>':'<i class="ph ph-trend-down"></i>'}</span>
           <strong style="font-size:.88rem">${e.pair}</strong>
           <span style="font-size:.68rem;color:var(--muted2);background:var(--card);padding:.1rem .42rem;border-radius:99px">${e.tf}</span>
           <span style="font-size:.68rem;color:var(--muted)">${e.date}</span>
         </div>
         <div style="display:flex;align-items:center;gap:.5rem">
           <span style="font-family:'JetBrains Mono';font-size:.9rem;font-weight:700;color:${w?'var(--bull)':'var(--bear)'}">${(e.pnl>=0?'+':'')} $${e.pnl.toFixed(2)}</span>
-          <button class="jdel" onclick="delJ(${e.id})">✕</button>
+          <button class="jdel" onclick="delJ(${e.id})"><i class="ph ph-x"></i></button>
         </div>
       </div>
       <div class="je-meta">
@@ -5008,7 +5098,7 @@ function renderJ(){
         ${e.rr>0?`<span style="color:${e.rr>=2?'var(--bull)':e.rr>=1?'var(--gold)':'var(--bear)'}">R:R ${e.rr.toFixed(2)}</span>`:''}
       </div>
       ${all.length?`<div style="display:flex;gap:.28rem;flex-wrap:wrap;margin-top:.38rem">${all.map(t=>`<span class="je-tag">${t}</span>`).join('')}</div>`:''}
-      ${e.note?`<div style="font-size:.75rem;color:var(--muted2);margin-top:.45rem;border-top:1px solid var(--border);padding-top:.45rem;line-height:1.65">📝 ${e.note.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:''}
+      ${e.note?`<div style="font-size:.75rem;color:var(--muted2);margin-top:.45rem;border-top:1px solid var(--border);padding-top:.45rem;line-height:1.65"><i class="ph ph-pencil"></i> ${e.note.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:''}
     </div>`;
   }).join('');
 }
@@ -5033,7 +5123,7 @@ function loadTheme(){
 function toggleTheme(){
   const light=document.body.classList.toggle('light');
   const ic=document.getElementById('tsIcon');
-  if(ic)ic.textContent=light?'☀️':'🌙';
+  if(ic)ic.innerHTML=light?'☀️':'<i class="ph ph-moon"></i>';
   localStorage.setItem('ct_theme',light?'light':'dark');
 }
 
@@ -5107,11 +5197,11 @@ function doSearch(q){
     i.tag.toLowerCase().includes(q)
   ).slice(0,8);
   if(!res.length){
-    box.innerHTML='<div class="sr-empty">🔍 "'+q+'" နဲ့ ကိုက်ညီသည် မတွေ့ပါ</div>';
+    box.innerHTML='<div class="sr-empty"><i class="ph ph-magnifying-glass"></i> "'+q+'" နဲ့ ကိုက်ညီသည် မတွေ့ပါ</div>';
   }else{
     box.innerHTML=res.map(r=>`
       <div class="sr-item" onclick="go('${r.sec}');closeSearch()">
-        <div class="sr-icon">${r.tag==='Candlestick'?'🕯️':r.tag==='Chart Pattern'?'📊':r.tag==='Indicator'?'📈':r.tag==='Risk'?'🛡️':r.tag==='Journal'?'📓':r.tag==='Setup'?'🎯':'💡'}</div>
+        <div class="sr-icon">${r.tag==='Candlestick'?'<i class="ph ph-flame"></i>':r.tag==='Chart Pattern'?'<i class="ph ph-chart-bar"></i>':r.tag==='Indicator'?'<i class="ph ph-trend-up"></i>':r.tag==='Risk'?'<i class="ph ph-shield"></i>':r.tag==='Journal'?'<i class="ph ph-notebook"></i>':r.tag==='Setup'?'<i class="ph ph-crosshair-simple"></i>':'<i class="ph ph-lightbulb"></i>'}</div>
         <div><div class="sr-title">${r.title}<span class="sr-tag">${r.tag}</span></div><div class="sr-desc">${r.desc}</div></div>
       </div>`).join('');
   }
@@ -5137,7 +5227,7 @@ function initBookmarkButtons(){
     const name=nameEl.textContent.trim();
     const btn=document.createElement('button');
     btn.className='fav-btn'+(bookmarks.includes(name)?' saved':'');
-    btn.textContent=bookmarks.includes(name)?'⭐':'☆';
+    btn.innerHTML=bookmarks.includes(name)?'<i class="ph ph-star"></i>':'☆';
     btn.title='Save Pattern';
     btn.onclick=e=>{e.stopPropagation();toggleBookmark(name,btn);};
     card.querySelector('.pc-head').appendChild(btn);
@@ -5151,7 +5241,7 @@ function toggleBookmark(name,btn){
     btn.textContent='☆';btn.classList.remove('saved');
   }else{
     bookmarks.push(name);
-    btn.textContent='⭐';btn.classList.add('saved');
+    btn.innerHTML='<i class="ph ph-star"></i>';btn.classList.add('saved');
     // update any other btn for same name
   }
   localStorage.setItem('ct_bookmarks',JSON.stringify(bookmarks));
@@ -5168,22 +5258,22 @@ function renderBookmarks(){
   if(!list)return;
   if(!bookmarks.length){
     list.innerHTML=`<div class="card" style="text-align:center;padding:3rem">
-      <div style="font-size:2.5rem;margin-bottom:1rem">⭐</div>
-      <div style="color:var(--muted2);font-size:.9rem">Chart Patterns Section သို့ သွားပြီး Pattern Card ပေါ်ရှိ ⭐ ကို နှိပ်ပါ</div>
-      <button onclick="go('patterns')" style="margin-top:1.25rem;background:var(--accent);color:#000;border:none;border-radius:9px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit">📊 Pattern များကြည့်မည်</button>
+      <div style="font-size:2.5rem;margin-bottom:1rem"><i class="ph ph-star"></i></div>
+      <div style="color:var(--muted2);font-size:.9rem">Chart Patterns Section သို့ သွားပြီး Pattern Card ပေါ်ရှိ <i class="ph ph-star"></i> ကို နှိပ်ပါ</div>
+      <button onclick="go('patterns')" style="margin-top:1.25rem;background:var(--accent);color:#000;border:none;border-radius:9px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit"><i class="ph ph-chart-bar"></i> Pattern များကြည့်မည်</button>
     </div>`;
     return;
   }
   list.innerHTML=`<div class="card">
-    <div class="card-h" style="color:var(--gold)">⭐ သိမ်းထားသော Pattern များ (${bookmarks.length})</div>
+    <div class="card-h" style="color:var(--gold)"><i class="ph ph-star"></i> သိမ်းထားသော Pattern များ (${bookmarks.length})</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.65rem">
       ${bookmarks.map(name=>`
         <div class="fav-pill" onclick="go('patterns')">
-          <span>⭐ ${name}</span>
-          <button class="fav-pill-rm" onclick="event.stopPropagation();removeBookmark('${name}')" title="ဖယ်ရှားမည်">✕</button>
+          <span><i class="ph ph-star"></i> ${name}</span>
+          <button class="fav-pill-rm" onclick="event.stopPropagation();removeBookmark('${name}')" title="ဖယ်ရှားမည်"><i class="ph ph-x"></i></button>
         </div>`).join('')}
     </div>
-    <button onclick="if(confirm('သိမ်းထားသော Pattern များ အားလုံး ဖယ်ရှားမည်လား?')){bookmarks=[];localStorage.removeItem('ct_bookmarks');updateFavCount();renderBookmarks();document.querySelectorAll('.fav-btn').forEach(b=>{b.textContent='☆';b.classList.remove('saved');})}" style="margin-top:1rem;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);color:var(--bear);border-radius:8px;padding:.4rem .9rem;font-size:.75rem;cursor:pointer;font-family:inherit">🗑 အားလုံး ဖယ်ရှားမည်</button>
+    <button onclick="if(confirm('သိမ်းထားသော Pattern များ အားလုံး ဖယ်ရှားမည်လား?')){bookmarks=[];localStorage.removeItem('ct_bookmarks');updateFavCount();renderBookmarks();document.querySelectorAll('.fav-btn').forEach(b=>{b.textContent='☆';b.classList.remove('saved');})}" style="margin-top:1rem;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);color:var(--bear);border-radius:8px;padding:.4rem .9rem;font-size:.75rem;cursor:pointer;font-family:inherit"><i class="ph ph-trash"></i> အားလုံး ဖယ်ရှားမည်</button>
   </div>`;
 }
 function removeBookmark(name){
@@ -5592,7 +5682,7 @@ const acStrats=[
     metrics:[{k:'Time Frame',v:'2ရက်–3ပတ်'},{k:'Risk',v:'Medium-High'},{k:'Skill',v:'Intermediate'}],
     suitable:'Technical analysis ကိုသင်ပြီးသော | တစ်ရက် 1–2 နာရီ chart ကြည့်နိုင်သော | Daily trade မလိုသော',
     steps:['Higher timeframe (4H, Daily, Weekly) ဦးစွာ analyze','Key Support/Resistance levels identify','RSI + MACD ဖြင့် entry/exit timing confirm','Entry: Support တွင် Bounce ဖြစ်ကြောင်းကို confirm','SL: Support level ၏ အောက် | TP: Next resistance level']},
-  {id:'scalp',cat:'short',icon:'⚡',ibg:'rgba(239,68,68,0.1)',ic:'#ef4444',tag:'ADVANCED',tbg:'rgba(239,68,68,0.1)',tc:'#ef4444',
+  {id:'scalp',cat:'short',icon:'<i class="ph ph-lightning"></i>',ibg:'rgba(239,68,68,0.1)',ic:'#ef4444',tag:'ADVANCED',tbg:'rgba(239,68,68,0.1)',tc:'#ef4444',
     title:'Scalping',
     desc:'မိနစ်ပိုင်းမှ နာရီပိုင်းအတွင်း မြန်မြန်ဆန်ဆန် ဝယ်ရောင်းသော strategy — တစ်ကြိမ် 0.5–2% profit မျောက်ကာ accumulate ပြုသည်',
     metrics:[{k:'Time Frame',v:'မိနစ်–နာရီ'},{k:'Risk',v:'Very High'},{k:'Skill',v:'Advanced Only'}],
@@ -5656,61 +5746,61 @@ function acRc(){
   const f=document.getElementById('rrfill');
   f.style.width=Math.min(rr/4*100,100)+'%';
   const adv=document.getElementById('rradv');
-  if(rr>=3){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.textContent='✓ Excellent — R/R အလွန်ကောင်း (1:3+)'}
-  else if(rr>=2){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.textContent='✓ Good — Trade ဝင်သင့်သော R/R (1:2+)'}
+  if(rr>=3){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.innerHTML='<i class="ph ph-check"></i> Excellent — R/R အလွန်ကောင်း (1:3+)'}
+  else if(rr>=2){f.style.background='var(--accent3)';adv.style.color='var(--accent3)';adv.innerHTML='<i class="ph ph-check"></i> Good — Trade ဝင်သင့်သော R/R (1:2+)'}
   else if(rr>=1){f.style.background='var(--warning)';adv.style.color='var(--warning)';adv.textContent='△ Marginal — TP ကို တိုးချဲ့ပါ'}
-  else{f.style.background='var(--danger)';adv.style.color='var(--danger)';adv.textContent='✕ Poor — ဤ trade ကို skip ပါ'}
+  else{f.style.background='var(--danger)';adv.style.color='var(--danger)';adv.innerHTML='<i class="ph ph-x"></i> Poor — ဤ trade ကို skip ပါ'}
 }
 acRc();
 
 // TECHNICAL INDICATORS
 const acTaData=[
-  {cat:'momentum',name:'RSI',full:'Relative Strength Index',signal:'MOMENTUM',acSc:'rgba(0,229,255,0.1)',st:'#00e5ff',
+  {cat:'momentum',name:'RSI',full:'Relative Strength Index',signal:'MOMENTUM',sc:'rgba(0,229,255,0.1)',st:'#00e5ff',
     desc:'Price momentum ကို 0–100 scale တွင် တိုင်းတာသော indicator — Overbought/Oversold condition ကိုပြသသည်။ 14-period ကို default သုံးသည်',
     buy:'RSI 30 အောက် (Oversold) — Buy opportunity ဖြစ်နိုင်',
     sell:'RSI 70 အထက် (Overbought) — Sell / TP ထုတ်ချိန်',
     extra:'RSI Divergence = price တက်နေသော်လည်း RSI ကျနေလျှင် reversal signal'},
-  {cat:'momentum',name:'MACD',full:'Moving Average Convergence Divergence',signal:'MOMENTUM/TREND',acSc:'rgba(16,185,129,0.1)',st:'#10b981',
+  {cat:'momentum',name:'MACD',full:'Moving Average Convergence Divergence',signal:'MOMENTUM/TREND',sc:'rgba(16,185,129,0.1)',st:'#10b981',
     desc:'Two EMA (12, 26) ၏ ကွာဟမှုဖြင့် momentum ကိုတိုင်းတာသည် — Signal line (9 EMA) ကျော်ခြင်းသည် buy/sell signal ဖြစ်',
     buy:'MACD line သည် Signal line ကို အပေါ်မှ ကျော်ဖြတ် (Golden Cross)',
     sell:'MACD line သည် Signal line ၏ အောက်သို့ ဖြတ်ဆင်း (Death Cross)',
     extra:'MACD Histogram bar height = momentum strength ကိုပြ'},
-  {cat:'trend',name:'EMA / SMA',full:'Exponential & Simple Moving Average',signal:'TREND',acSc:'rgba(124,58,237,0.1)',st:'#7c3aed',
+  {cat:'trend',name:'EMA / SMA',full:'Exponential & Simple Moving Average',signal:'TREND',sc:'rgba(124,58,237,0.1)',st:'#7c3aed',
     desc:'Price ၏ average ကို period နှင့် calculate ပြုသည် — EMA သည် recent price ကို ပိုလေးချိန်ထားသောကြောင့် SMA ထက် faster response ရှိ',
     buy:'EMA 50 > EMA 200 (Golden Cross) | Price > EMA 200',
     sell:'EMA 50 < EMA 200 (Death Cross) | Price < EMA 200',
     extra:'EMA 20/50/200 ကို timeframe အလိုက် ပေါင်းသုံး'},
-  {cat:'trend',name:'ADX',full:'Average Directional Index',signal:'TREND STRENGTH',acSc:'rgba(124,58,237,0.1)',st:'#7c3aed',
+  {cat:'trend',name:'ADX',full:'Average Directional Index',signal:'TREND STRENGTH',sc:'rgba(124,58,237,0.1)',st:'#7c3aed',
     desc:'Trend ၏ direction မဟုတ်ဘဲ strength ကိုသာ တိုင်းတာသည် — ADX 25+ = strong trend | ADX 20 အောက် = sideways/weak trend',
     buy:'ADX 25+ + +DI > -DI = Strong uptrend',
     sell:'ADX 25+ + -DI > +DI = Strong downtrend',
     extra:'Range/Sideways market တွင် trend-following strategy မသုံးရ'},
-  {cat:'volatility',name:'Bollinger Bands',full:'BB — Volatility Indicator',signal:'VOLATILITY',acSc:'rgba(245,158,11,0.1)',st:'#f59e0b',
+  {cat:'volatility',name:'Bollinger Bands',full:'BB — Volatility Indicator',signal:'VOLATILITY',sc:'rgba(245,158,11,0.1)',st:'#f59e0b',
     desc:'SMA 20 ၏ 2 standard deviation ပေါ်မှ Upper/Lower band — Band တင်းကျပ်ခြင်း (Squeeze) = breakout လာမည် | Price band ကိုထိခြင်း = reversal နိုင်',
     buy:'Price ကို Lower Band ထိပြီး bounce (uptrend confirm နဲ့)',
     sell:'Price ကို Upper Band ထိပြီး reject (downtrend confirm နဲ့)',
     extra:'BB Squeeze + Volume increase = Imminent breakout signal'},
-  {cat:'volatility',name:'ATR',full:'Average True Range',signal:'VOLATILITY',acSc:'rgba(245,158,11,0.1)',st:'#f59e0b',
+  {cat:'volatility',name:'ATR',full:'Average True Range',signal:'VOLATILITY',sc:'rgba(245,158,11,0.1)',st:'#f59e0b',
     desc:'Market ၏ average volatility ကို dollar/point ဖြင့် တိုင်းတာသည် — Stop loss distance ကို volatility အပေါ်မူတည်၍ သတ်မှတ်ရာ အသုံးများ',
     buy:'ATR မြင့်ချိန် = high risk ကြောင့် position size လျော့ပါ',
     sell:'SL distance = ATR × 1.5 သို့မဟုတ် × 2 ကို reference',
     extra:'ATR မြင့်ချိန် breakout = more reliable breakout'},
-  {cat:'volume',name:'Volume',full:'Trading Volume Analysis',signal:'VOLUME',acSc:'rgba(59,130,246,0.1)',st:'#3b82f6',
+  {cat:'volume',name:'Volume',full:'Trading Volume Analysis',signal:'VOLUME',sc:'rgba(59,130,246,0.1)',st:'#3b82f6',
     desc:'မည်မျှသော coin quantity သောင်းဖလှယ်ခဲ့သည်ကိုပြသသည် — Price move ကို volume ဖြင့် confirm မှ valid signal ဖြစ်သည်',
     buy:'Price Up + Volume Up = Strong bullish move',
     sell:'Price Up + Volume Down = Weak / fake rally',
     extra:'Average volume ၏ 2× ကျော်မှ breakout ကို reliable ဟုသတ်မှတ်'},
-  {cat:'volume',name:'OBV',full:'On-Balance Volume',signal:'VOLUME TREND',acSc:'rgba(59,130,246,0.1)',st:'#3b82f6',
+  {cat:'volume',name:'OBV',full:'On-Balance Volume',signal:'VOLUME TREND',sc:'rgba(59,130,246,0.1)',st:'#3b82f6',
     desc:'Volume ကို cumulative ဖြင့် track ပြုသည် — Price action မတက်မချင်း OBV trend ကြည့်ခြင်းဖြင့် smart money movement ကိုပြသ',
     buy:'OBV rising + Price flat = Accumulation (Bullish)',
     sell:'OBV falling + Price flat = Distribution (Bearish)',
     extra:'OBV divergence = price reversal ၏ early warning'},
-  {cat:'support',name:'Support & Resistance',full:'Key Price Levels',signal:'S/R LEVELS',acSc:'rgba(239,68,68,0.1)',st:'#ef4444',
+  {cat:'support',name:'Support & Resistance',full:'Key Price Levels',signal:'S/R LEVELS',sc:'rgba(239,68,68,0.1)',st:'#ef4444',
     desc:'Price ကို ပြန်ပြန်ထိ bounce ဖြစ်သော horizontal level — Touch count ပိုများလေ ပိုအားကောင်းလေ — Support ကျိုးသွားလျှင် Resistance ဖြစ်သွား',
     buy:'Strong support level ကို touch ပြီး bounce + volume confirm',
     sell:'Strong resistance level ကို touch ပြီး rejection + volume confirm',
     extra:'Round numbers ($50k, $100k) သည် psychological S/R'},
-  {cat:'support',name:'Fibonacci',full:'Fibonacci Retracement',signal:'RETRACEMENT',acSc:'rgba(239,68,68,0.1)',st:'#ef4444',
+  {cat:'support',name:'Fibonacci',full:'Fibonacci Retracement',signal:'RETRACEMENT',sc:'rgba(239,68,68,0.1)',st:'#ef4444',
     desc:'Natural sequence ဖြစ်သော Fibonacci ratio (23.6%, 38.2%, 50%, 61.8%, 78.6%) ကို price retracement level ရှာရာ သုံးသည်',
     buy:'Pullback ၏ 38.2% သို့မဟုတ် 61.8% တွင် bounce + confirm',
     sell:'Rally ၏ 38.2%/61.8% retracement level တွင် rejection',
@@ -5719,12 +5809,13 @@ const acTaData=[
 
 function ac_renderTA(f){
   const g=document.getElementById('ta-grid');
+  if(!g)return;
   const d=f==='all'?acTaData:acTaData.filter(i=>i.cat===f);
   g.innerHTML=d.map(i=>`
     <div class="ta-card">
       <div class="ta-top">
         <div class="ta-name">${i.name}</div>
-        <span class="ta-signal" style="background:${i.acSc};color:${i.st}">${i.signal}</span>
+        <span class="ta-signal" style="background:${i.sc};color:${i.st}">${i.signal}</span>
       </div>
       <div class="ta-full">${i.full}</div>
       <p class="ta-desc">${i.desc}</p>
@@ -5770,28 +5861,28 @@ const _acpg=document.getElementById('pat-grid');if(_acpg)_acpg.innerHTML=acPats.
 
 // CHART PATTERNS
 const acCpats=[
-  {name:'Head & Shoulders',signal:'BEARISH REVERSAL',acSc:'rgba(239,68,68,0.1)',st:'#ef4444',
+  {name:'Head & Shoulders',signal:'BEARISH REVERSAL',sc:'rgba(239,68,68,0.1)',st:'#ef4444',
     desc:'Uptrend ၏ top တွင်ပေါ်သော reversal pattern — ဘယ်ပခုံး၊ ခေါင်း (အမြင့်ဆုံး)၊ ညာပခုံး ဖြစ်ပြီး Neckline ကို break ဆင်းလျှင် confirm',
     rule:'Entry: Neckline ကို break close | SL: Right shoulder top | TP: Pattern height = price target'},
-  {name:'Inverse H&S',signal:'BULLISH REVERSAL',acSc:'rgba(16,185,129,0.1)',st:'#10b981',
+  {name:'Inverse H&S',signal:'BULLISH REVERSAL',sc:'rgba(16,185,129,0.1)',st:'#10b981',
     desc:'Downtrend ၏ bottom တွင်ပေါ်သော bullish reversal — ဘယ်ပခုံး၊ ဦးခေါင်း (အနိမ့်ဆုံး)၊ ညာပခုံး — Neckline ကို break တက်ချိန် confirm',
     rule:'Entry: Neckline break + retest | SL: Head low | TP: Pattern height'},
-  {name:'Double Top',signal:'BEARISH REVERSAL',acSc:'rgba(239,68,68,0.1)',st:'#ef4444',
+  {name:'Double Top',signal:'BEARISH REVERSAL',sc:'rgba(239,68,68,0.1)',st:'#ef4444',
     desc:'Price တူညီသော high ၂ ကြိမ် (M pattern) — Second top တွင် volume ကျသောကြောင့် buyer ခြင်ကောင်ပြ — Neckline ကျဆင်းလျှင် confirm',
     rule:'Entry: Neckline close below | SL: Second top | TP: Double top height'},
-  {name:'Double Bottom',signal:'BULLISH REVERSAL',acSc:'rgba(16,185,129,0.1)',st:'#10b981',
+  {name:'Double Bottom',signal:'BULLISH REVERSAL',sc:'rgba(16,185,129,0.1)',st:'#10b981',
     desc:'Price တူညီသော low ၂ ကြိမ် (W pattern) — Second bottom တွင် volume ပိုများလျှင် buyer ဝင်ကြောင်းပြ — Neckline ကျော်တက်ချိန် confirm',
     rule:'Entry: Neckline close above | SL: Second low | TP: Double bottom height'},
-  {name:'Triangle (Ascending)',signal:'BULLISH',acSc:'rgba(0,229,255,0.1)',st:'#00e5ff',
+  {name:'Triangle (Ascending)',signal:'BULLISH',sc:'rgba(0,229,255,0.1)',st:'#00e5ff',
     desc:'Horizontal resistance + Higher lows — Buyer များ တဖြည်းဖြည်း aggressive ဖြစ်လာကြောင်းပြ — Resistance ကို break တက်ချိန် entry',
     rule:'Entry: Resistance break + volume | SL: Last higher low | TP: Triangle width'},
-  {name:'Triangle (Descending)',signal:'BEARISH',acSc:'rgba(239,68,68,0.1)',st:'#ef4444',
+  {name:'Triangle (Descending)',signal:'BEARISH',sc:'rgba(239,68,68,0.1)',st:'#ef4444',
     desc:'Horizontal support + Lower highs — Seller များ တဖြည်းဖြည်း aggressive ဖြစ်လာကြောင်းပြ — Support ကို break ကျဆင်းချိန် entry',
     rule:'Entry: Support break + volume | SL: Last lower high | TP: Triangle width'},
-  {name:'Flag Pattern',signal:'CONTINUATION',acSc:'rgba(124,58,237,0.1)',st:'#7c3aed',
+  {name:'Flag Pattern',signal:'CONTINUATION',sc:'rgba(124,58,237,0.1)',st:'#7c3aed',
     desc:'Strong impulse move (flagpole) ၏ နောက် short consolidation (flag) — Trend continuation ၏ pause ဖြစ်သည် — Breakout ဖြစ်ချိန် entry',
     rule:'Entry: Flag upper boundary break | SL: Flag low | TP: Flagpole height'},
-  {name:'Cup & Handle',signal:'BULLISH',acSc:'rgba(16,185,129,0.1)',st:'#10b981',
+  {name:'Cup & Handle',signal:'BULLISH',sc:'rgba(16,185,129,0.1)',st:'#10b981',
     desc:'Rounded bottom (cup) ၏ နောက် small consolidation (handle) — Long-term bullish pattern — William O\'Neil က popularize ပြုခဲ့',
     rule:'Entry: Handle resistance break | SL: Handle low | TP: Cup depth (projected up)'},
 ];
@@ -5800,7 +5891,7 @@ const _accpg=document.getElementById('cpat-grid');if(_accpg)_accpg.innerHTML=acC
   <div class="cpat-card">
     <div class="cpat-top">
       <div class="cpat-name">${p.name}</div>
-      <span class="cpat-signal" style="background:${p.acSc};color:${p.st}">${p.signal}</span>
+      <span class="cpat-signal" style="background:${p.sc};color:${p.st}">${p.signal}</span>
     </div>
     <p class="cpat-desc">${p.desc}</p>
     <div class="cpat-rule"><b>Trading Rule:</b> ${p.rule}</div>
@@ -5808,14 +5899,14 @@ const _accpg=document.getElementById('cpat-grid');if(_accpg)_accpg.innerHTML=acC
 
 // PSYCHOLOGY
 const acPsychs=[
-  {icon:'😨',title:'Fear (ကြောက်ရွံ့ခြင်း)',desc:'Loss ဆုံးနေသောကြောင့် ဖြစ်ရသော ကြောက်ရွံ့မှုသည် premature exit ဖြစ်စေသည် — Good trade မှ ချနေသောဖြင့် overall performance ကိုထိခိုက်',fix:'Fix: Pre-defined exit rules ဖြင့် emotion ကို override ပါ'},
-  {icon:'🤑',title:'Greed (လောဘ)',desc:'Profit ရနေသောကြောင့် TP မထုတ်ဘဲ "ပိုတက်မည်" ဟုထင်ကာ ဆက်ကိုင်ခြင်း — Profit ကို loss ဖြစ်ပြောင်းစေတတ်',fix:'Fix: TP level reach ရလျှင် partial/full close — rule ကို မပျက်ကျ'},
-  {icon:'😤',title:'Overconfidence',desc:'Win streak ကြောင့် မိမိ ability ကို overestimate ပြုခြင်း — Position size ကို plan မထားဘဲ ကြီးမြှင့်ခြင်း — Drawdown ကြီးမားစေ',fix:'Fix: Win rate ကောင်းသောကြောင့် next trade ကောင်းမည်ဟု မဆိုနိုင်'},
-  {icon:'😞',title:'Revenge Trading',desc:'Loss ဆုံးပြီးနောက် ချက်ချင်း recover ရမည်ဟု emotion ဖြင့် ပြန်ဝင်ခြင်း — Bigger position + less analysis = bigger loss',fix:'Fix: Loss ဆုံးလျှင် screen ပိတ်ပြီး break ယူပါ — rule မဟုတ်'},
-  {icon:'😰',title:'FOMO (ကျန်ရစ်မည်ကိုကြောက်)',desc:'Price တက်နေသည်ကြည့်ပြီး rush ဝင်ဝယ်ခြင်း — Peak တွင် ဝင်ပြီး correction ကို ကြုံတွေ့ရတတ် — Social media hype အကျိုးဆက်',fix:'Fix: မနောက်တဖြတ်ဖြစ်ပါ — Next opportunity အမြဲရှိသည်'},
-  {icon:'🙏',title:'Hope Trading',desc:'Analysis မဟုတ်ဘဲ hope ဖြင့် position ကိုင်ဆောင်ခြင်း — "မည်သို့မည်ပုံ ပြန်တက်လာမည်" ဟု SL ကို ignore ပြုခြင်း',fix:'Fix: Hope is not a strategy — SL hit ဖြစ်လျှင် plan မှန်မှ plan မဟုတ်'},
-  {icon:'📱',title:'Screen Addiction',desc:'Price ကို minute တိုင်း ကြည့်ခြင်းသည် impulsive decision ဖြစ်စေ — Noise (short-term movement) ကို signal ဟုမှားယူစေ',fix:'Fix: Analysis timeframe ကို set ပြီး reminder တစ်ကြိမ်သာ ကြည့်'},
-  {icon:'📝',title:'No Trading Journal',desc:'Trade record မမှတ်ခြင်းသည် မည်သည့် mistake ကမည်မျှ ဖြစ်ပေါ်နေသည်ကို သိမရ — Improvement မဖြစ်နိုင်',fix:'Fix: Entry, Exit, Reason, Emotion, Outcome ကို မှတ်ပါ'},
+  {icon:'<i class="ph ph-smiley-nervous"></i>',title:'Fear (ကြောက်ရွံ့ခြင်း)',desc:'Loss ဆုံးနေသောကြောင့် ဖြစ်ရသော ကြောက်ရွံ့မှုသည် premature exit ဖြစ်စေသည် — Good trade မှ ချနေသောဖြင့် overall performance ကိုထိခိုက်',fix:'Fix: Pre-defined exit rules ဖြင့် emotion ကို override ပါ'},
+  {icon:'<i class="ph ph-money-wavy"></i>',title:'Greed (လောဘ)',desc:'Profit ရနေသောကြောင့် TP မထုတ်ဘဲ "ပိုတက်မည်" ဟုထင်ကာ ဆက်ကိုင်ခြင်း — Profit ကို loss ဖြစ်ပြောင်းစေတတ်',fix:'Fix: TP level reach ရလျှင် partial/full close — rule ကို မပျက်ကျ'},
+  {icon:'<i class="ph ph-smiley-angry"></i>',title:'Overconfidence',desc:'Win streak ကြောင့် မိမိ ability ကို overestimate ပြုခြင်း — Position size ကို plan မထားဘဲ ကြီးမြှင့်ခြင်း — Drawdown ကြီးမားစေ',fix:'Fix: Win rate ကောင်းသောကြောင့် next trade ကောင်းမည်ဟု မဆိုနိုင်'},
+  {icon:'<i class="ph ph-smiley-sad"></i>',title:'Revenge Trading',desc:'Loss ဆုံးပြီးနောက် ချက်ချင်း recover ရမည်ဟု emotion ဖြင့် ပြန်ဝင်ခြင်း — Bigger position + less analysis = bigger loss',fix:'Fix: Loss ဆုံးလျှင် screen ပိတ်ပြီး break ယူပါ — rule မဟုတ်'},
+  {icon:'<i class="ph ph-smiley-nervous"></i>',title:'FOMO (ကျန်ရစ်မည်ကိုကြောက်)',desc:'Price တက်နေသည်ကြည့်ပြီး rush ဝင်ဝယ်ခြင်း — Peak တွင် ဝင်ပြီး correction ကို ကြုံတွေ့ရတတ် — Social media hype အကျိုးဆက်',fix:'Fix: မနောက်တဖြတ်ဖြစ်ပါ — Next opportunity အမြဲရှိသည်'},
+  {icon:'<i class="ph ph-hands-praying"></i>',title:'Hope Trading',desc:'Analysis မဟုတ်ဘဲ hope ဖြင့် position ကိုင်ဆောင်ခြင်း — "မည်သို့မည်ပုံ ပြန်တက်လာမည်" ဟု SL ကို ignore ပြုခြင်း',fix:'Fix: Hope is not a strategy — SL hit ဖြစ်လျှင် plan မှန်မှ plan မဟုတ်'},
+  {icon:'<i class="ph ph-device-mobile"></i>',title:'Screen Addiction',desc:'Price ကို minute တိုင်း ကြည့်ခြင်းသည် impulsive decision ဖြစ်စေ — Noise (short-term movement) ကို signal ဟုမှားယူစေ',fix:'Fix: Analysis timeframe ကို set ပြီး reminder တစ်ကြိမ်သာ ကြည့်'},
+  {icon:'<i class="ph ph-pencil"></i>',title:'No Trading Journal',desc:'Trade record မမှတ်ခြင်းသည် မည်သည့် mistake ကမည်မျှ ဖြစ်ပေါ်နေသည်ကို သိမရ — Improvement မဖြစ်နိုင်',fix:'Fix: Entry, Exit, Reason, Emotion, Outcome ကို မှတ်ပါ'},
 ];
 
 const _acpsg=document.getElementById('psych-grid');if(_acpsg)_acpsg.innerHTML=acPsychs.map(p=>`
@@ -5844,7 +5935,7 @@ const _acml=document.getElementById('mistakes-list');if(_acml)_acml.innerHTML=ac
     <div>
       <div class="m-title">${m.title}</div>
       <div class="m-desc">${m.desc}</div>
-      <div class="m-fix">✓ ${m.fix.replace('Fix: ','')}</div>
+      <div class="m-fix"><i class="ph ph-check"></i> ${m.fix.replace('Fix: ','')}</div>
     </div>
   </div>`).join('');
 
@@ -5876,7 +5967,7 @@ function acRenderCL(id,items,countId){
   if(!el)return;
   el.innerHTML=items.map((item,i)=>`
     <div class="cl-item" onclick="toggleCL(this,'${countId}',${items.length})">
-      <div class="cl-box-el">✓</div>
+      <div class="cl-box-el"><i class="ph ph-check"></i></div>
       <span class="cl-txt">${item}</span>
     </div>`).join('');
   updateCount(countId,0,items.length);
@@ -5915,7 +6006,7 @@ function acRenderGloss(filter=''){
   if(!g)return; // element မရှိပါက skip
   const d=filter?acGloss.filter(i=>i.t.toLowerCase().includes(filter.toLowerCase())||i.d.toLowerCase().includes(filter.toLowerCase())):acGloss;
   g.innerHTML=d.map(i=>`
-    <div class="acGloss-item">
+    <div class="gloss-item">
       <div class="g-term">${i.t}</div>
       <div class="g-def">${i.d}</div>
       <div class="g-ex">${i.e}</div>
@@ -5966,8 +6057,8 @@ function acAnsQ(el,idx){
   document.querySelectorAll('.q-opt').forEach(o=>o.style.pointerEvents='none');
   document.querySelectorAll('.q-opt')[q.ansIdx].classList.add('correct');
   const fb=document.getElementById('qfb');
-  if(idx===q.ansIdx){acSc++;el.classList.add('correct');fb.innerHTML=`<b>✓ မှန်ကန်ပါသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show ok'}
-  else{el.classList.add('wrong');fb.innerHTML=`<b>✕ မှားယွင်းသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show bad'}
+  if(idx===q.ansIdx){acSc++;el.classList.add('correct');fb.innerHTML=`<b><i class="ph ph-check"></i> မှန်ကန်ပါသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show ok'}
+  else{el.classList.add('wrong');fb.innerHTML=`<b><i class="ph ph-x"></i> မှားယွင်းသည်</b><div class="q-explain">${q.exp}</div>`;fb.className='q-fb show bad'}
   document.getElementById('qscore-live').textContent='Score: '+acSc;
   if(acQi<acQs.length-1)document.getElementById('qnext').style.display='inline-block';
   else setTimeout(acShowResult,1000);
@@ -6004,6 +6095,12 @@ window.acResetQ    = acResetQ;
 window.acSwitchStrat = acSwitchStrat;
 window.acSwitchTA  = acSwitchTA;
 window.acFilterGloss = acFilterGloss;
+window.acRenderCL  = acRenderCL;
+window.acRenderGloss = acRenderGloss;
+window.ac_renderTA = ac_renderTA;
+window.ac_renderStrats = ac_renderStrats;
+window.acClEntry   = acClEntry;
+window.acClExit    = acClExit;
 
 })();
 </script>
