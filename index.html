@@ -1065,6 +1065,226 @@ body.light .g-term{color:#008f70;}
 body.light .g-def{color:#4a5568;}
 body.light .g-ex{color:#718096;}
 </style>
+<style id="mobile-patch">
+/* ═══════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE PATCH — Comprehensive fixes for phones
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── HEADER: 2-row layout on small phones (≤520px) ──────────
+   Row 1: Logo (left) │ Theme toggle + Fav btn (right)
+   Row 2: Search bar (full width)
+   ─────────────────────────────────────────────────────────── */
+@media(max-width:520px){
+  .hdr{padding:0 .75rem;}
+  .hdr-inner{
+    height:auto !important;
+    padding:.45rem 0 .4rem;
+    gap:.35rem;
+    align-items:flex-start;
+  }
+  /* Right container: allow wrapping */
+  .hdr-inner > div:last-child{
+    flex-wrap:wrap !important;
+    gap:.35rem !important;
+    flex:1 !important;
+    justify-content:flex-end !important;
+    align-items:center;
+  }
+  /* Push search bar to its own row (full width) */
+  .search-bar-wrap{
+    order:10 !important;
+    flex:0 0 100% !important;
+    max-width:100% !important;
+  }
+  .search-bar{
+    width:100% !important;
+    font-size:.83rem !important;
+    padding:.42rem .9rem .42rem 2.1rem !important;
+    opacity:1 !important;
+  }
+  .search-icon-el{left:.65rem;}
+  /* Search results overlay: full width on mobile */
+  #searchResults{
+    top:auto;
+    top:94px;
+    width:calc(100vw - 1.5rem);
+    left:.75rem;
+    transform:none;
+  }
+}
+
+/* ── QUIZ wrap: reduce padding ─────────────────────────────── */
+@media(max-width:480px){
+  .quiz-wrap{padding:1.1rem .85rem;}
+  .q-result-breakdown{gap:.6rem;}
+  .q-result-score{font-size:2.2rem;}
+  .q-rb-val{font-size:1.2rem;}
+  .q-rb-lbl{font-size:.6rem;}
+}
+
+/* ── STOCHASTIC: 3-col → 2-col on mobile ──────────────────── */
+@media(max-width:640px){
+  .stoch-zone{grid-template-columns:1fr 1fr 1fr;}
+}
+@media(max-width:480px){
+  .stoch-zone{grid-template-columns:1fr 1fr;}
+  .stoch-z{padding:.6rem .75rem;}
+}
+
+/* ── PATTERN card detail rows ─────────────────────────────── */
+@media(max-width:480px){
+  .pdr{flex-wrap:wrap;gap:.1rem;margin-bottom:.45rem;}
+  .pdl{min-width:auto;width:100%;font-size:.76rem;}
+  .pdv{font-size:.82rem;}
+}
+
+/* ── INDICATOR sub-tabs: smaller on medium phones ─────────── */
+@media(max-width:640px){
+  .it-row{gap:.3rem;}
+  .it{font-size:.76rem;padding:.38rem .6rem;}
+}
+@media(max-width:480px){
+  .it{font-size:.7rem;padding:.35rem .5rem;}
+}
+
+/* ── BOOKMARKS grid: 1 column ─────────────────────────────── */
+@media(max-width:480px){
+  #favGrid{grid-template-columns:1fr;}
+}
+
+/* ── CANDLE anatomy visual ────────────────────────────────── */
+@media(max-width:480px){
+  .anat-vis{padding:.75rem;gap:1.25rem;}
+}
+
+/* ── TRADE WALKTHROUGH header badges wrap ─────────────────── */
+@media(max-width:480px){
+  .wt-header{flex-direction:column;align-items:flex-start;gap:.4rem;}
+  .wt-result{grid-template-columns:1fr 1fr;}
+}
+
+/* ── PATTERN filter pill row ──────────────────────────────── */
+@media(max-width:480px){
+  .pf{font-size:.78rem;padding:.28rem .7rem;}
+}
+
+/* ── CALCULATOR coin row buttons ──────────────────────────── */
+@media(max-width:480px){
+  .cb{font-size:.78rem;padding:.35rem .65rem;}
+}
+
+/* ── GLOSSARY controls inner layout ──────────────────────── */
+@media(max-width:480px){
+  #glossary .gl-controls-inner{padding:0 .75rem;}
+  #glossary .gl-stats{padding:0 .75rem;}
+  #glossary .gl-result-count{padding:0 .75rem;}
+  #glossary .gl-grid{padding:0 .75rem 2rem;}
+  #glossary .gl-term-en{font-size:14px;}
+}
+
+/* ══════════════════════════════════════════════════════════
+   ACADEMY SECTION — Mobile Fixes
+   ══════════════════════════════════════════════════════════ */
+
+/* ─── Tablet/medium phone (≤640px) ─── */
+@media(max-width:640px){
+  #academy-wrap .ac-hero-section{
+    min-height:auto;
+    padding:3rem 1.25rem 2.5rem;
+  }
+  #academy-wrap .ac-hero-sub{
+    font-size:.9rem;
+    margin-bottom:1.75rem;
+  }
+  #academy-wrap .ac-hero-stats{
+    flex-wrap:wrap;
+    max-width:100%;
+  }
+  #academy-wrap .ac-hero-stat{
+    flex:1 1 45%;
+    min-width:0;
+  }
+  #academy-wrap .ac-hero-stat:nth-child(2){border-right:none;}
+  #academy-wrap .ac-hero-stat:nth-child(1),
+  #academy-wrap .ac-hero-stat:nth-child(2){
+    border-bottom:1px solid var(--border);
+  }
+  #academy-wrap .s-wrap,
+  #academy-wrap .s-wrap.full{
+    padding:2.5rem 1.25rem;
+  }
+}
+
+/* ─── Small phone (≤480px) ─── */
+@media(max-width:480px){
+  /* Section padding */
+  #academy-wrap .s-wrap,
+  #academy-wrap .s-wrap.full{padding:1.75rem .9rem;}
+  #academy-wrap .s-desc{font-size:.88rem;margin-bottom:2rem;}
+
+  /* Module nav pills */
+  #academy-wrap .module-nav{padding:.5rem .75rem;}
+  #academy-wrap .mnav-pill{font-size:.55rem;padding:4px 10px;letter-spacing:1px;}
+
+  /* Info/warn/success boxes */
+  #academy-wrap .info-box,
+  #academy-wrap .warn-box,
+  #academy-wrap .success-box{padding:.85rem 1rem;}
+
+  /* Academy hero stat num */
+  #academy-wrap .ac-hero-stat-num{font-size:1.2rem;}
+  #academy-wrap .ac-hero-eyebrow{margin-bottom:1.25rem;padding:4px 12px;}
+
+  /* Calculator card */
+  #academy-wrap .calc-wrap{padding:1.25rem 1rem;}
+  #academy-wrap .r-item{padding:.85rem 1rem;}
+
+  /* Strategy cards */
+  #academy-wrap .s-card-head{padding:1.1rem 1.1rem;}
+  #academy-wrap .s-card-body{padding:1.25rem 1.1rem;}
+  #academy-wrap .s-card-footer{padding:.85rem 1.1rem;}
+  #academy-wrap .strat-grid{grid-template-columns:1fr;}
+
+  /* Tab bar wrap on small screens */
+  #academy-wrap .tab-bar{flex-wrap:wrap;}
+  #academy-wrap .tab-btn{
+    font-size:.55rem;
+    padding:.5rem .3rem;
+    flex:1 1 25%;
+    min-width:0;
+  }
+
+  /* Risk/TA/pattern cards padding */
+  #academy-wrap .risk-card{padding:1.1rem 1.1rem;}
+  #academy-wrap .ta-card{padding:1.1rem 1.1rem;}
+  #academy-wrap .cpat-card{padding:1.1rem 1.1rem;}
+  #academy-wrap .psych-card{padding:1.1rem 1.1rem;}
+  #academy-wrap .cl-box{padding:1.1rem 1.1rem;}
+  #academy-wrap .mistake{padding:1rem 1rem;}
+  #academy-wrap .basic-card{padding:1.1rem 1.25rem;}
+
+  /* TA grid: single col */
+  #academy-wrap .ta-grid{grid-template-columns:1fr;}
+
+  /* Chart pattern grid */
+  #academy-wrap .cpat-grid{grid-template-columns:1fr;}
+
+  /* Psych grid: single col */
+  #academy-wrap .psych-grid{grid-template-columns:1fr;}
+
+  /* Academy hero sub text */
+  #academy-wrap .ac-hero-section{padding:2.5rem .9rem 2rem;}
+}
+
+/* ─── Very small phones (≤380px) ─── */
+@media(max-width:380px){
+  .wrap{padding:1rem .65rem;}
+  .card{padding:.9rem .75rem;}
+  #academy-wrap .s-wrap,
+  #academy-wrap .s-wrap.full{padding:1.5rem .75rem;}
+  #academy-wrap .calc-wrap{padding:1rem .75rem;}
+}
+</style>
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <script>
 // Phosphor Icons fallback — if unpkg fails, try jsDelivr
